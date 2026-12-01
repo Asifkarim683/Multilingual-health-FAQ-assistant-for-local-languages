@@ -1,18 +1,26 @@
-version: "3.8"
-
 services:
-  api:
+  health-faq:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: health_faq_api
     ports:
       - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
     environment:
-      - API_HOST=0.0.0.0
-      - API_PORT=8000
-      - LLM_PROVIDER=mock
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      APP_ENV: ${APP_ENV:-production}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_FALLBACK_MODELS: ${LLM_FALLBACK_MODELS:-}
+      EMBEDDING_PROVIDER: local
+      CONFIDENCE_THRESHOLD: "0.22"
+      DATABASE_PATH: /app/db/health_assistant.db
     volumes:
-      - ./data:/app/data
+      - sqlite_data:/app/db
     restart: unless-stopped
+
+volumes:
+  sqlite_data:

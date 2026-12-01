@@ -1,16 +1,32 @@
 services:
-  # Backend API Web Service
   - type: web
-    name: health-faq-api
-    env: python
-    region: oregon
-    plan: free
-    buildCommand: "pip install -r requirements.txt && python -m src.ingestion.run"
-    startCommand: "uvicorn src.api.main:app --host 0.0.0.0 --port $PORT"
+    name: multilingual-health-faq-v2
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.11.8
+      - key: APP_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
       - key: LLM_PROVIDER
-        value: mock
+        value: gemini
       - key: GEMINI_API_KEY
         sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_FALLBACK_MODELS
+        sync: false
+      - key: EMBEDDING_PROVIDER
+        value: local
+      - key: EMBEDDING_MODEL
+        value: char-wb-tfidf-3-5
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.22"
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: TTS_ENABLED
+        value: "true"
+      - key: LOG_RETENTION_DAYS
+        value: "90"

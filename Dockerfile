@@ -1,39 +1,44 @@
-# Multi-stage production Dockerfile for Multilingual Health FAQ Assistant API
-FROM python:3.11-slim
+# Stage 1: Build frontend static bundle
+FROM node:20-alpine AS frontend-builder
+WORKDIR /build/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+ENV VITE_API_BASE_URL=""
+RUN npm run build
 
-# Set environment variables
+# Stage 2: Python backend + baked search index + non-root runtime
+FROM python:3.13-slim AS runtime
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONIOENCODING=utf-8 \
-    PORT=8000
+    PIP_NO_CACHE_DIR=1 \
+    PORT=8000 \
+    APP_ENV=production \
+    EMBEDDING_PROVIDER=local
 
 WORKDIR /app
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+COPY backend/pyproject.toml backend/
+COPY backend/app backend/app
+RUN pip install --upgrade pip && pip install ./backend
 
-# Install python dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+COPY config/ config/
+COPY data/sources/ data/sources/
+COPY scripts/build_index.py scripts/validate_manifest.py scripts/cleanup_logs.py scripts/backup_db.py scripts/smoke_test.py scripts/
+COPY --from=frontend-builder /build/frontend/dist frontend/dist/
 
-# Copy application code, configs, and initial data
-COPY src/ ./src/
-COPY config/ ./config/
-COPY data/ ./data/
+# Bake verified stable knowledge base index at image build time for fast cold start.
+RUN python scripts/validate_manifest.py && python scripts/build_index.py --provider local
 
-# Run initial knowledge base ingestion to prepare vectors and chunks
-RUN python -m src.ingestion.run
+RUN groupadd --system appgroup && useradd --system --gid appgroup --home /app appuser \
+    && chown -R appuser:appgroup /app
 
-# Expose API port
+USER appuser
+
 EXPOSE 8000
 
-# Healthcheck
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -f http://localhost:8000/api/health || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD python -c "import os, urllib.request; port = os.environ.get('PORT', '8000'); urllib.request.urlopen(f'http://127.0.0.1:{port}/api/health', timeout=4)"
 
-# Start FastAPI server with Uvicorn
-CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port ${PORT:-8000}"]
