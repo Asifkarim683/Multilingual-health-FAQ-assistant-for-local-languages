@@ -129,22 +129,6 @@ For full deployment, database restore, and Render rollback instructions, see [`d
 
 ---
 
-## Documentation Index
-
-- [`docs/PRD.md`](docs/PRD.md) — Product scope, v1 lessons, release gates
-- [`docs/TRD.md`](docs/TRD.md) — System architecture, retrieval & generation design
-- [`docs/schema.md`](docs/schema.md) — SQLite schema, manifest & config specifications
-- [`docs/design.md`](docs/design.md) — Design tokens, typography, and WCAG AA component rules
-- [`docs/APP_FLOW.md`](docs/APP_FLOW.md) — Screen states S1–S9 and edge-case flows
-- [`docs/openapi.yaml`](docs/openapi.yaml) — OpenAPI 3.1 contract
-- [`docs/testing.md`](docs/testing.md) — Automated, accessibility, and QA checklist
-- [`docs/evaluation-report.md`](docs/evaluation-report.md) — Live Gemini & hybrid retrieval evaluation results
-- [`docs/tracker.md`](docs/tracker.md) — Implementation tracker & architecture decisions log
-- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — Operations, Render deploy, backup/restore & rollback guide
-- [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md) — Legacy v1 architectural archive
-
----
-
 ## License & Medical Disclaimer
 
 Released under the [MIT License](LICENSE).
