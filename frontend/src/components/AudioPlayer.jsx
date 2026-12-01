@@ -1,7 +1,7 @@
 import { Pause, Square, Volume2 } from 'lucide-react';
 import { useAudioPlayer } from '../hooks/useAudio';
 
-export function AudioPlayer({ requestId, answerText, locale, ttsSupported, strings }) {
+export function AudioPlayer({ requestId, answerText, language, locale, ttsSupported, strings }) {
   const {
     status,
     speed,
@@ -12,7 +12,7 @@ export function AudioPlayer({ requestId, answerText, locale, ttsSupported, strin
     cycleSpeed,
   } = useAudioPlayer(requestId);
 
-  if (!ttsSupported) return null;
+  if (!ttsSupported || !locale) return null;
 
   if (status === 'unavailable') {
     return (
@@ -28,7 +28,7 @@ export function AudioPlayer({ requestId, answerText, locale, ttsSupported, strin
       <button
         type="button"
         disabled={loading}
-        onClick={() => play({ requestId, answerText, locale })}
+        onClick={() => play({ requestId, answerText, language, locale, ttsSupported })}
         aria-label={strings.listen}
         className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-[8px] border border-border bg-surface hover:bg-surface-muted text-text-muted hover:text-text disabled:opacity-60 text-[14px] leading-[20px] font-medium transition-colors duration-150"
       >
@@ -53,7 +53,11 @@ export function AudioPlayer({ requestId, answerText, locale, ttsSupported, strin
     >
       <button
         type="button"
-        onClick={() => (status === 'playing' ? pause() : play({ requestId, answerText, locale }))}
+        onClick={() =>
+          status === 'playing'
+            ? pause()
+            : play({ requestId, answerText, language, locale, ttsSupported })
+        }
         aria-label={status === 'playing' ? strings.pause : strings.listen}
         className="min-w-[44px] min-h-[36px] flex items-center justify-center rounded-[8px] text-primary hover:bg-surface transition-colors duration-150"
       >

@@ -48,7 +48,7 @@ export default function App() {
   }
 
   return (
-    <AudioPlaybackProvider>
+    <AudioPlaybackProvider activeLanguageCode={activeLanguage.code}>
       <div className="min-h-screen bg-bg text-text flex flex-col">
         <Header
           strings={strings}

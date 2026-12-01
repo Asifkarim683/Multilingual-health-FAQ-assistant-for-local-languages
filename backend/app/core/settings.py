@@ -55,6 +55,9 @@ class Settings(BaseSettings):
 
     tts_enabled: bool = True
     tts_max_chars: int = 800
+    tts_gemini_model: str = ""
+    tts_gemini_voice: str = "Kore"
+    tts_timeout_seconds: int = 25
     admin_api_key: str = ""
 
     def resolve_path(self, rel_or_abs: Path) -> Path:

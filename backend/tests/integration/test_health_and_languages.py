@@ -92,7 +92,7 @@ def test_languages_endpoint_contract(tmp_path: Path) -> None:
         by_code = {item["code"]: item for item in items}
         assert by_code["en"]["status"] == "stable"
         assert by_code["en"]["tts_available"] is True
-        assert by_code["or"]["tts_available"] is False
+        assert by_code["or"]["tts_available"] is True
         assert by_code["hi"]["status"] == "experimental"
         assert len(by_code["hi"]["example_questions"]) == 4
         assert len(by_code["hi"]["quick_topics"]) == 5

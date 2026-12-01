@@ -28,5 +28,7 @@ services:
         generateValue: true
       - key: TTS_ENABLED
         value: "true"
+      - key: TTS_GEMINI_MODEL
+        value: gemini-3.8-flash-lite-tts
       - key: LOG_RETENTION_DAYS
         value: "90"

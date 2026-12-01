@@ -34,7 +34,7 @@ def get_languages(request: Request) -> list[LanguageInfo]:
                 font=entry.font,
                 status=entry.status,
                 speech_recognition_locale=entry.speech_recognition_locale,
-                tts_available=entry.tts is not None,
+                tts_available=settings.tts_enabled and entry.tts is not None,
                 example_questions=list(entry.example_questions),
                 quick_topics=[
                     QuickTopic(label=qt.label, question=qt.question)

@@ -148,7 +148,17 @@ def test_audio_sources_and_admin_endpoints(tmp_path: Path, monkeypatch) -> None:
         synth_calls += 1
         return f"MP3:{tts_code}:{len(clean_text)}".encode("utf-8")
 
+    def fake_gemini_tts(
+        clean_text: str,
+        tts_code: str,
+        **_kwargs,
+    ) -> tuple[bytes, str]:
+        nonlocal synth_calls
+        synth_calls += 1
+        return (f"WAV:{tts_code}:{len(clean_text)}".encode("utf-8"), "audio/wav")
+
     monkeypatch.setattr(tts_module, "_gtts_synthesize_bytes", fake_gtts)
+    monkeypatch.setattr(tts_module, "_gemini_synthesize_wav_bytes", fake_gemini_tts)
 
     with TestClient(app) as client:
         # Unknown request id audio -> 404
@@ -170,15 +180,16 @@ def test_audio_sources_and_admin_endpoints(tmp_path: Path, monkeypatch) -> None:
         assert a2.status_code == 200
         assert synth_calls == 1
 
-        # Odia has tts: null -> 422 unsupported_language
+        # Odia uses Gemini TTS -> 200 audio/wav + cache reuse
         ask_or = client.post(
             "/api/ask",
             json={"question": "ଡେଙ୍ଗୁ ଜ୍ୱରର ପ୍ରମୁଖ ଲକ୍ଷଣଗୁଡ଼ିକ କ'ଣ?", "language": "or"},
         ).json()
         assert ask_or["status"] == "ok"
         a_or = client.get(f"/api/answers/{ask_or['request_id']}/audio")
-        assert a_or.status_code == 422
-        assert a_or.json()["error"]["code"] == "unsupported_language"
+        assert a_or.status_code == 200
+        assert a_or.headers["content-type"].startswith("audio/wav")
+        assert synth_calls == 2
 
         # Sources list and filter
         all_sources = client.get("/api/sources")

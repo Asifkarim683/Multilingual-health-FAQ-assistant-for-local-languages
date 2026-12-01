@@ -100,7 +100,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             max_size=cfg.answer_cache_size,
             ttl_seconds=3600,
         )
-        app_instance.state.synthesizer = SpeechSynthesizer(max_chars=cfg.tts_max_chars)
+        app_instance.state.synthesizer = SpeechSynthesizer(
+            max_chars=cfg.tts_max_chars,
+            gemini_api_key=cfg.gemini_api_key,
+            gemini_model=cfg.tts_gemini_model,
+            gemini_voice=cfg.tts_gemini_voice,
+            timeout_seconds=cfg.tts_timeout_seconds,
+        )
         app_instance.state.generator = GroundedGenerator(
             llm_provider=llm_provider,
             manifest_map=manifest_map,

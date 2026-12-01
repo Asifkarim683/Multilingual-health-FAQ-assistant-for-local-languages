@@ -126,10 +126,11 @@ Exit: single-service API+SPA, smoke test, backup, cleanup, and DB restore rehear
 | 2026-12-01 | Store per-language emergency proximity pairs and dosage/diagnosis regex rules in `config/safety/*.yaml` with `review_status: pending` | Keeps rules auditable and hot-fixable without changing Python code; pending native review tracked explicitly alongside corpus manifests |
 | 2026-12-01 | Read ordered LLM model chain from env (`LLM_MODEL` + `LLM_FALLBACK_MODELS`) with automatic failover and deterministic extractive fallback | Avoids hardcoded deprecated model names and guarantees cited educational answers even on 429/5xx/timeout outages (`eval_generation.py`: 91.67% faithfulness, 100% citations, 100% script match) |
 | 2026-12-01 | Add HTTP security headers (`nosniff`, `DENY`, `Referrer-Policy`, `CSP`), admin rate limiting, header-based `x-goog-api-key` in `HostedGeminiEmbedder`, and deterministic `open_connection` close | Closes pre-deploy security and Windows/WAL handle-leak findings while keeping `/docs` functional and `/api/nonexistent` 404 envelopes intact |
+| 2026-12-01 | Enable native Odia (`or`) TTS via configurable Gemini TTS (`TTS_GEMINI_MODEL`) returning `audio/wav`, alongside `gTTS` MP3 for `en`/`hi`/`bn`/`te`/`ta` and strict per-language frontend/backend audio isolation | Provides real Odia audio without the v1 Devanagari phonetic hack, reuses existing `GEMINI_API_KEY` + `httpx` with zero new dependencies, and prevents cross-language playback or double-voice overlap |
 
 ## Open questions (carry from PRD)
 1. Embedding provider for Odia quality (resolved in Phase 4: `local` with concept bridging achieves 100% Odia Recall@5 and 1.00 MRR).
-2. Verified Odia voice availability.
+2. Verified Odia voice availability (resolved: Gemini native TTS configured via `TTS_GEMINI_MODEL` in `config/languages.yaml`).
 3. Reviewers for bn, te, ta.
 4. State-specific ambulance numbers.
 

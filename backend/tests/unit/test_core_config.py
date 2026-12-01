@@ -35,7 +35,9 @@ def test_repo_languages_yaml_is_valid() -> None:
     registry = load_language_registry(REBUILD_ROOT / "config" / "languages.yaml")
     assert tuple(registry.languages.keys()) == EXPECTED_LANGUAGE_CODES
     assert registry.languages["en"].status == "stable"
-    assert registry.languages["or"].tts is None
+    assert registry.languages["or"].tts is not None
+    assert registry.languages["or"].tts.provider == "gemini"
+    assert registry.languages["or"].tts.code == "or"
     for entry in registry.languages.values():
         assert len(entry.example_questions) == 4
         assert len(entry.quick_topics) == 5

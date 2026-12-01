@@ -124,7 +124,7 @@ paths:
             type: number
       responses:
         '200':
-          description: MP3 audio
+          description: Spoken audio (MP3 via gTTS or WAV via Gemini TTS)
           headers:
             Cache-Control:
               schema:
@@ -132,6 +132,10 @@ paths:
                 example: public, max-age=3600
           content:
             audio/mpeg:
+              schema:
+                type: string
+                format: binary
+            audio/wav:
               schema:
                 type: string
                 format: binary

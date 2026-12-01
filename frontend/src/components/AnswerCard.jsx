@@ -1,7 +1,11 @@
 import { useCallback, useRef, useState } from 'react';
 import { Info } from 'lucide-react';
 import { parseInlineSegments, parseMarkdownBlocks } from '../lib/markdown';
-import { getRecognitionLocale, isTtsSupportedForLanguage } from '../lib/voiceSupport';
+import {
+  doesSpeechTextMatchLanguage,
+  getTtsLocale,
+  isTtsSupportedForLanguage,
+} from '../lib/voiceSupport';
 import { AudioPlayer } from './AudioPlayer';
 import { CitationList } from './CitationList';
 import { FeedbackButtons } from './FeedbackButtons';
@@ -56,8 +60,11 @@ export function AnswerCard({
     ? languages.find((l) => l.code === suggestedLanguage)
     : null;
   const readInLanguages = languages.filter((l) => l.code !== payload.language);
-  const ttsSupported = isTtsSupportedForLanguage(payload.language, languages);
-  const speechLocale = getRecognitionLocale(payload.language, languages);
+  const ttsLocale = getTtsLocale(payload.language, languages);
+  const ttsSupported =
+    isTtsSupportedForLanguage(payload.language, languages) &&
+    Boolean(ttsLocale) &&
+    doesSpeechTextMatchLanguage(payload.answer, payload.language);
 
   return (
     <article className="rounded-[12px] bg-surface border border-border p-4 space-y-3">
@@ -173,7 +180,8 @@ export function AnswerCard({
           <AudioPlayer
             requestId={payload.request_id}
             answerText={payload.answer}
-            locale={speechLocale}
+            language={payload.language}
+            locale={ttsLocale}
             ttsSupported={ttsSupported}
             strings={strings}
           />

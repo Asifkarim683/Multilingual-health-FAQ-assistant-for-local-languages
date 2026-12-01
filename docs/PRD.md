@@ -70,8 +70,7 @@ Evaluated in fixed priority order, before the cache and before any LLM call:
 - Acceptance: permission-denied and unsupported states are handled without breaking text input.
 
 ### 5.7 Audio playback (P1)
-- "Listen" button on answers for languages with a verified voice. Speed control (0.85x, 1x, 1.25x), pause, stop.
-- Odia audio is disabled in v1 unless a verified voice exists (see section 9).
+- "Listen" button on answers for languages with a verified voice (including Odia via Gemini TTS). Speed control (0.85x, 1x, 1.25x), pause, stop.
 
 ### 5.8 Feedback (P1)
 - Thumbs up or down per answer, with an optional reason chosen from a fixed list (no free text).
@@ -146,6 +145,6 @@ Post-release signals: thumbs-up ratio, fallback (extractive) rate, share of out-
 ## 12. Open questions
 
 1. Which embedding provider gives acceptable Odia retrieval quality? Decide by running the retrieval evaluation (tracker phase 4).
-2. Is there a verified Odia voice (server or browser)? If not, audio stays disabled for Odia.
+2. Is there a verified Odia voice (server or browser)? Resolved: native Odia audio is served via configurable Gemini TTS (`audio/wav`).
 3. Who will review bn, te, and ta content? Without reviewers those languages remain experimental.
 4. Should the emergency number list vary by state (108 is state-run)? v1 assumes 112 and 108 nationwide.

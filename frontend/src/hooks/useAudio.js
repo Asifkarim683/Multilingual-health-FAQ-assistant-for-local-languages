@@ -1,5 +1,6 @@
 import { createContext, createElement, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
+  doesSpeechTextMatchLanguage,
   findBrowserSpeechVoice,
   getAnswerAudioUrl,
   stripMarkdownForSpeech,
@@ -9,57 +10,113 @@ export const SPEED_STEPS = [0.85, 1, 1.25];
 
 const AudioPlaybackContext = createContext(null);
 
-export function AudioPlaybackProvider({ children }) {
+export function AudioPlaybackProvider({ activeLanguageCode = null, children }) {
   const [activeId, setActiveId] = useState(null);
   const [status, setStatus] = useState('idle'); // idle | loading | playing | paused | unavailable
   const [speed, setSpeed] = useState(1);
   const [progress, setProgress] = useState(0);
-  const [mode, setMode] = useState(null); // mp3 | speech
 
   const audioRef = useRef(null);
   const objectUrlRef = useRef(null);
   const utteranceRef = useRef(null);
   const abortControllerRef = useRef(null);
+  const playbackSeqRef = useRef(0);
+  const inFlightIdRef = useRef(null);
+  const activeIdRef = useRef(null);
+  const statusRef = useRef('idle');
+  const modeRef = useRef(null);
+  const speedRef = useRef(1);
+  const prevLanguageRef = useRef(activeLanguageCode);
 
-  const cleanupCurrent = useCallback(() => {
+  const setPlaybackState = useCallback(({ id, nextStatus, nextMode, nextProgress }) => {
+    if (id !== undefined) {
+      activeIdRef.current = id;
+      setActiveId(id);
+    }
+    if (nextStatus !== undefined) {
+      statusRef.current = nextStatus;
+      setStatus(nextStatus);
+    }
+    if (nextMode !== undefined) {
+      modeRef.current = nextMode;
+    }
+    if (nextProgress !== undefined) {
+      setProgress(nextProgress);
+    }
+  }, []);
+
+  const detachAndStopMedia = useCallback(() => {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
       abortControllerRef.current = null;
     }
     if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.src = '';
+      const prevAudio = audioRef.current;
       audioRef.current = null;
+      // Detach handlers before clearing src so browsers do not fire an async onerror fallback.
+      prevAudio.ontimeupdate = null;
+      prevAudio.onended = null;
+      prevAudio.onerror = null;
+      prevAudio.pause();
+      prevAudio.src = '';
     }
     if (objectUrlRef.current) {
       URL.revokeObjectURL(objectUrlRef.current);
       objectUrlRef.current = null;
     }
+    if (utteranceRef.current) {
+      utteranceRef.current.onend = null;
+      utteranceRef.current.onerror = null;
+      utteranceRef.current = null;
+    }
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       window.speechSynthesis.cancel();
     }
-    utteranceRef.current = null;
   }, []);
+
+  const cleanupCurrent = useCallback(() => {
+    playbackSeqRef.current += 1;
+    inFlightIdRef.current = null;
+    detachAndStopMedia();
+  }, [detachAndStopMedia]);
 
   useEffect(() => cleanupCurrent, [cleanupCurrent]);
 
   const stop = useCallback(() => {
     cleanupCurrent();
-    setActiveId(null);
-    setStatus('idle');
-    setMode(null);
-    setProgress(0);
-  }, [cleanupCurrent]);
+    setPlaybackState({
+      id: null,
+      nextStatus: 'idle',
+      nextMode: null,
+      nextProgress: 0,
+    });
+  }, [cleanupCurrent, setPlaybackState]);
+
+  useEffect(() => {
+    if (prevLanguageRef.current !== activeLanguageCode) {
+      prevLanguageRef.current = activeLanguageCode;
+      stop();
+    }
+  }, [activeLanguageCode, stop]);
 
   const playWithSpeechFallback = useCallback(
-    (requestId, answerText, locale, playbackSpeed) => {
-      const voice = findBrowserSpeechVoice(locale);
+    (seq, requestId, answerText, language, locale, playbackSpeed) => {
+      if (seq !== playbackSeqRef.current) return;
+
+      detachAndStopMedia();
+      inFlightIdRef.current = null;
+
       const speakable = stripMarkdownForSpeech(answerText);
+      const scriptMatches = doesSpeechTextMatchLanguage(speakable, language);
+      const voice = locale && scriptMatches ? findBrowserSpeechVoice(locale) : null;
+
       if (!voice || !speakable || typeof window === 'undefined' || !window.SpeechSynthesisUtterance) {
-        setActiveId(requestId);
-        setStatus('unavailable');
-        setMode(null);
-        setProgress(0);
+        setPlaybackState({
+          id: requestId,
+          nextStatus: 'unavailable',
+          nextMode: null,
+          nextProgress: 0,
+        });
         return;
       }
 
@@ -68,113 +125,163 @@ export function AudioPlaybackProvider({ children }) {
       utterance.lang = voice.lang || locale;
       utterance.rate = playbackSpeed;
       utterance.onend = () => {
-        setActiveId(null);
-        setStatus('idle');
-        setMode(null);
-        setProgress(0);
+        if (seq !== playbackSeqRef.current || utteranceRef.current !== utterance) return;
+        utteranceRef.current = null;
+        setPlaybackState({
+          id: null,
+          nextStatus: 'idle',
+          nextMode: null,
+          nextProgress: 0,
+        });
       };
       utterance.onerror = () => {
-        setActiveId(requestId);
-        setStatus('unavailable');
-        setMode(null);
-        setProgress(0);
+        if (seq !== playbackSeqRef.current || utteranceRef.current !== utterance) return;
+        utteranceRef.current = null;
+        setPlaybackState({
+          id: requestId,
+          nextStatus: 'unavailable',
+          nextMode: null,
+          nextProgress: 0,
+        });
       };
 
       utteranceRef.current = utterance;
-      setActiveId(requestId);
-      setMode('speech');
-      setStatus('playing');
-      setProgress(50);
+      setPlaybackState({
+        id: requestId,
+        nextStatus: 'playing',
+        nextMode: 'speech',
+        nextProgress: 50,
+      });
       window.speechSynthesis.speak(utterance);
     },
-    []
+    [detachAndStopMedia, setPlaybackState]
   );
 
   const play = useCallback(
-    async ({ requestId, answerText, locale }) => {
-      if (activeId === requestId && status === 'paused') {
-        if (mode === 'mp3' && audioRef.current) {
-          audioRef.current.playbackRate = speed;
+    async ({ requestId, answerText, language, locale, ttsSupported = true }) => {
+      if (!ttsSupported || !language || !locale || !doesSpeechTextMatchLanguage(answerText, language)) {
+        cleanupCurrent();
+        setPlaybackState({
+          id: requestId,
+          nextStatus: 'unavailable',
+          nextMode: null,
+          nextProgress: 0,
+        });
+        return;
+      }
+
+      if (activeIdRef.current === requestId && statusRef.current === 'paused') {
+        if (modeRef.current === 'mp3' && audioRef.current) {
+          audioRef.current.playbackRate = speedRef.current;
           await audioRef.current.play();
-          setStatus('playing');
+          setPlaybackState({ nextStatus: 'playing' });
           return;
         }
-        if (mode === 'speech' && typeof window !== 'undefined' && window.speechSynthesis) {
+        if (modeRef.current === 'speech' && typeof window !== 'undefined' && window.speechSynthesis) {
           window.speechSynthesis.resume();
-          setStatus('playing');
+          setPlaybackState({ nextStatus: 'playing' });
           return;
         }
       }
 
+      if (inFlightIdRef.current === requestId && statusRef.current === 'loading') {
+        return;
+      }
+
       cleanupCurrent();
-      setActiveId(requestId);
-      setStatus('loading');
-      setProgress(0);
-      setMode(null);
+      const seq = playbackSeqRef.current;
+      inFlightIdRef.current = requestId;
+      setPlaybackState({
+        id: requestId,
+        nextStatus: 'loading',
+        nextMode: null,
+        nextProgress: 0,
+      });
 
       const controller = new AbortController();
       abortControllerRef.current = controller;
+      let fallbackTriggered = false;
+
+      const triggerFallbackOnce = () => {
+        if (fallbackTriggered || seq !== playbackSeqRef.current) return;
+        fallbackTriggered = true;
+        playWithSpeechFallback(seq, requestId, answerText, language, locale, speedRef.current);
+      };
 
       try {
         const resp = await fetch(getAnswerAudioUrl(requestId), { signal: controller.signal });
+        if (controller.signal.aborted || seq !== playbackSeqRef.current) return;
         if (!resp.ok) {
           throw new Error(`HTTP ${resp.status}`);
         }
         const blob = await resp.blob();
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || seq !== playbackSeqRef.current) return;
 
         const objectUrl = URL.createObjectURL(blob);
         objectUrlRef.current = objectUrl;
         const audio = new window.Audio(objectUrl);
-        audio.playbackRate = speed;
+        audio.playbackRate = speedRef.current;
 
         audio.ontimeupdate = () => {
+          if (seq !== playbackSeqRef.current || audioRef.current !== audio) return;
           if (audio.duration > 0) {
-            setProgress(Math.min(100, Math.round((audio.currentTime / audio.duration) * 100)));
+            setPlaybackState({
+              nextProgress: Math.min(100, Math.round((audio.currentTime / audio.duration) * 100)),
+            });
           }
         };
         audio.onended = () => {
+          if (seq !== playbackSeqRef.current || audioRef.current !== audio) return;
           cleanupCurrent();
-          setActiveId(null);
-          setStatus('idle');
-          setMode(null);
-          setProgress(0);
+          setPlaybackState({
+            id: null,
+            nextStatus: 'idle',
+            nextMode: null,
+            nextProgress: 0,
+          });
         };
         audio.onerror = () => {
-          cleanupCurrent();
-          playWithSpeechFallback(requestId, answerText, locale, speed);
+          if (seq !== playbackSeqRef.current || audioRef.current !== audio) return;
+          triggerFallbackOnce();
         };
 
         audioRef.current = audio;
-        setMode('mp3');
-        setStatus('playing');
+        inFlightIdRef.current = null;
+        setPlaybackState({
+          nextMode: 'mp3',
+          nextStatus: 'playing',
+        });
         await audio.play();
       } catch (err) {
-        if (err?.name === 'AbortError') return;
-        playWithSpeechFallback(requestId, answerText, locale, speed);
+        if (inFlightIdRef.current === requestId) {
+          inFlightIdRef.current = null;
+        }
+        if (err?.name === 'AbortError' || seq !== playbackSeqRef.current) return;
+        triggerFallbackOnce();
       }
     },
-    [activeId, cleanupCurrent, mode, playWithSpeechFallback, speed, status]
+    [cleanupCurrent, playWithSpeechFallback, setPlaybackState]
   );
 
   const pause = useCallback(() => {
-    if (mode === 'mp3' && audioRef.current) {
+    if (modeRef.current === 'mp3' && audioRef.current) {
       audioRef.current.pause();
-      setStatus('paused');
-    } else if (mode === 'speech' && typeof window !== 'undefined' && window.speechSynthesis) {
+      setPlaybackState({ nextStatus: 'paused' });
+    } else if (modeRef.current === 'speech' && typeof window !== 'undefined' && window.speechSynthesis) {
       window.speechSynthesis.pause();
-      setStatus('paused');
+      setPlaybackState({ nextStatus: 'paused' });
     }
-  }, [mode]);
+  }, [setPlaybackState]);
 
   const cycleSpeed = useCallback(() => {
-    const idx = SPEED_STEPS.indexOf(speed);
+    const idx = SPEED_STEPS.indexOf(speedRef.current);
     const next = SPEED_STEPS[(idx + 1) % SPEED_STEPS.length];
+    speedRef.current = next;
     setSpeed(next);
     if (audioRef.current) {
       audioRef.current.playbackRate = next;
     }
-  }, [speed]);
+  }, []);
 
   return createElement(
     AudioPlaybackContext.Provider,

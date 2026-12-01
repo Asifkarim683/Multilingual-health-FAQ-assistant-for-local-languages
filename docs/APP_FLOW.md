@@ -122,7 +122,7 @@ Table or list of documents: title, authority, language, retrieval date, link. Fi
 | Permission denied | Inline message under composer: "Microphone access is blocked"; text input continues to work |
 | No speech detected | Stops after timeout; input unchanged; brief hint |
 | Recognition language unavailable | Mic shown with a tooltip; on failure show a hint to type |
-| Audio unavailable for the language (for example Odia in v1) | Listen button not rendered |
+| Audio unavailable for the language | Listen button not rendered |
 | Audio request fails | Try browser speech synthesis if a voice exists for the language, otherwise show "Audio unavailable" |
 | Playback | Play, pause, stop; speed cycles 0.85x, 1x, 1.25x; only one answer plays at a time |
 

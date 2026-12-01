@@ -112,7 +112,7 @@ There are no user sign-ups or roles. Admin access is the only protected surface.
 - [x] Mic unsupported browser: mic not rendered (2026-12-01, Vitest)
 - [x] Mic permission denied: message shown, typing still works (2026-12-01, Vitest)
 - [x] Audio failure: falls back or shows "Audio unavailable" (2026-12-01, Vitest)
-- [x] Odia: Listen button hidden (v1 setting) (2026-12-01, Vitest + browser)
+- [x] Odia: Listen button visible via Gemini TTS (`audio/wav`) and plays cleanly isolated from other languages (2026-12-01, Vitest + backend unit test)
 
 ### 3.3 Feedback (P1)
 - [x] Thumbs up shows thanks and disables buttons (2026-12-01, browser + Vitest)

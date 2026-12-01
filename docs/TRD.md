@@ -94,7 +94,7 @@ Embedding provider decision (recorded after Phase 4 benchmark):
 |---|---|---|
 | Gemini API (generation) | Answer generation | Fallback chain, then extractive |
 | Hosted embedding API | Corpus and query vectors | Fall back to local embedder or BM25-only with a degraded flag |
-| gTTS (Google Translate TTS, unofficial) | MP3 audio | Return 503, client falls back to browser speech synthesis or hides Listen |
+| gTTS / Gemini TTS | MP3 audio (`en`/`hi`/`bn`/`te`/`ta`) or WAV audio (`or`) | Return 503, client falls back to browser speech synthesis or shows Audio unavailable |
 | Browser Web Speech API | Voice input | Feature-detected; mic hidden when unsupported |
 | Google Fonts | Fonts | System font fallback |
 

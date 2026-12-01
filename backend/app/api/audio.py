@@ -8,6 +8,7 @@ from fastapi import APIRouter, Query, Request
 from fastapi.responses import Response
 
 from app.core.errors import AppError
+from app.core.languages import detect_script_language
 from app.core.rate_limit import resolve_client_ip
 from app.speech.tts import TTSUnavailableError
 
@@ -43,13 +44,25 @@ def get_answer_audio(
             f"Text-to-speech is unavailable for language '{lang_code}'.",
         )
 
+    detected_script = detect_script_language(answer_text)
+    if detected_script != lang_code:
+        raise AppError(
+            422,
+            "unsupported_language",
+            f"Answer text language '{detected_script}' does not match '{lang_code}' TTS.",
+        )
+
     try:
-        mp3_bytes = state.synthesizer.synthesize(answer_text, tts_code=lang_entry.tts.code)
+        audio_bytes, media_type = state.synthesizer.synthesize_audio(
+            answer_text,
+            tts_code=lang_entry.tts.code,
+            provider=lang_entry.tts.provider,
+        )
     except TTSUnavailableError as exc:
         raise AppError(503, "provider_unavailable", str(exc)) from exc
 
     return Response(
-        content=mp3_bytes,
-        media_type="audio/mpeg",
+        content=audio_bytes,
+        media_type=media_type,
         headers={"Cache-Control": "public, max-age=3600"},
     )
