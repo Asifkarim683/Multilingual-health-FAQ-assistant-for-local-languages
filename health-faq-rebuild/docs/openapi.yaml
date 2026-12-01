@@ -1,0 +1,481 @@
+openapi: 3.1.0
+info:
+  title: Multilingual Health FAQ Assistant API
+  version: 2.0.0
+  description: >
+    Public API for the health FAQ assistant. Answers are generated only from a
+    curated knowledge base. The API provides general public health information
+    and never gives diagnoses or dosages.
+servers:
+  - url: http://localhost:8000
+    description: Local development
+tags:
+  - name: Public
+  - name: Admin
+
+paths:
+  /api/health:
+    get:
+      tags: [Public]
+      summary: Service and knowledge base health
+      operationId: getHealth
+      responses:
+        '200':
+          description: Service is up
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /api/languages:
+    get:
+      tags: [Public]
+      summary: Language registry and UI strings
+      operationId: getLanguages
+      responses:
+        '200':
+          description: All supported languages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LanguageInfo'
+
+  /api/ask:
+    post:
+      tags: [Public]
+      summary: Ask a health question
+      description: >
+        Pipeline order: rate limit, language resolution, normalisation, safety
+        pre-check, cache, retrieval, confidence gate, grounded generation.
+        Safety responses never call the LLM.
+      operationId: ask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskRequest'
+      responses:
+        '200':
+          description: Answer or fixed safety response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AskResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/ServerError'
+
+  /api/feedback:
+    post:
+      tags: [Public]
+      summary: Rate an answer
+      description: One feedback record per request id. A repeat submission updates the existing record.
+      operationId: submitFeedback
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackRequest'
+      responses:
+        '200':
+          description: Feedback stored
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackResponse'
+        '404':
+          description: Unknown request id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /api/answers/{request_id}/audio:
+    get:
+      tags: [Public]
+      summary: Spoken version of a stored answer
+      description: >
+        Synthesises audio only for answers the server produced and still holds
+        (about one hour). Arbitrary text is not accepted.
+      operationId: getAnswerAudio
+      parameters:
+        - name: request_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: speed
+          in: query
+          required: false
+          description: Playback speed is applied by the client; this parameter is ignored by the server.
+          schema:
+            type: number
+      responses:
+        '200':
+          description: MP3 audio
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                example: public, max-age=3600
+          content:
+            audio/mpeg:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Answer expired or unknown
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Language has no verified voice
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          description: Speech provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/sources:
+    get:
+      tags: [Public]
+      summary: Documents in the knowledge base
+      operationId: getSources
+      parameters:
+        - name: language
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/LanguageCode'
+      responses:
+        '200':
+          description: Source list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SourceInfo'
+
+  /api/admin/stats:
+    get:
+      tags: [Admin]
+      summary: Aggregate usage statistics
+      description: Returns counts and latency percentiles only. No request ids or text.
+      operationId: getAdminStats
+      security:
+        - AdminKey: []
+      parameters:
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 90
+            default: 7
+      responses:
+        '200':
+          description: Statistics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminStats'
+        '401':
+          description: Missing or invalid key
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Admin API not configured
+
+components:
+  securitySchemes:
+    AdminKey:
+      type: apiKey
+      in: header
+      name: X-Admin-Key
+
+  responses:
+    ValidationError:
+      description: Invalid input
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    RateLimited:
+      description: Too many requests
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+          description: Seconds to wait
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ServerError:
+      description: Unexpected server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    LanguageCode:
+      type: string
+      enum: [en, hi, or, bn, te, ta]
+
+    HealthResponse:
+      type: object
+      required: [status, version, knowledge_base_version, total_chunks, supported_languages, llm_configured]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+        version:
+          type: string
+        knowledge_base_version:
+          type: string
+        total_chunks:
+          type: integer
+        supported_languages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageCode'
+        llm_configured:
+          type: boolean
+
+    LanguageInfo:
+      type: object
+      required: [code, name, native_name, script, font, status, speech_recognition_locale, tts_available, example_questions, quick_topics, ui_strings, disclaimer]
+      properties:
+        code:
+          $ref: '#/components/schemas/LanguageCode'
+        name:
+          type: string
+        native_name:
+          type: string
+        script:
+          type: string
+        font:
+          type: string
+        status:
+          type: string
+          enum: [stable, experimental]
+        speech_recognition_locale:
+          type: string
+          example: hi-IN
+        tts_available:
+          type: boolean
+        example_questions:
+          type: array
+          minItems: 4
+          maxItems: 4
+          items:
+            type: string
+        quick_topics:
+          type: array
+          items:
+            type: object
+            required: [label, question]
+            properties:
+              label:
+                type: string
+              question:
+                type: string
+        ui_strings:
+          type: object
+          additionalProperties:
+            type: string
+        disclaimer:
+          type: string
+
+    AskRequest:
+      type: object
+      required: [question]
+      properties:
+        question:
+          type: string
+          minLength: 2
+          maxLength: 1000
+        language:
+          description: A language code, or auto to detect from the script.
+          oneOf:
+            - $ref: '#/components/schemas/LanguageCode'
+            - type: string
+              enum: [auto]
+          default: auto
+
+    Citation:
+      type: object
+      required: [id, title, authority, url]
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          description: Matches the [n] markers in the answer text.
+        title:
+          type: string
+        authority:
+          type: string
+        section:
+          type: [string, 'null']
+        url:
+          type: string
+          format: uri
+
+    AskResponse:
+      type: object
+      required: [request_id, status, generation_mode, answer, language, citations, disclaimer, is_experimental, kb_version]
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [ok, emergency, refused_dosage, refused_diagnosis, out_of_scope]
+        generation_mode:
+          type: string
+          enum: [llm, extractive, none]
+          description: none is used for fixed safety and out-of-scope responses.
+        answer:
+          type: string
+          description: Markdown subset (headings, bold, bullet and numbered lists, [n] markers). No raw HTML.
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        citations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Citation'
+        disclaimer:
+          type: string
+        is_experimental:
+          type: boolean
+        corrected_query:
+          type: [string, 'null']
+          description: Set only when typo correction changed the query.
+        emergency_numbers:
+          type: array
+          items:
+            type: string
+          description: Present when status is emergency.
+        kb_version:
+          type: string
+
+    FeedbackRequest:
+      type: object
+      required: [request_id, rating]
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        rating:
+          type: string
+          enum: [up, down]
+        reason:
+          type: [string, 'null']
+          enum: [wrong, unclear, unsafe, wrong_language, other, null]
+
+    FeedbackResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [stored, updated]
+
+    SourceInfo:
+      type: object
+      required: [source_id, title, authority, language, url, retrieved_at, review_status]
+      properties:
+        source_id:
+          type: string
+        title:
+          type: string
+        authority:
+          type: string
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        url:
+          type: string
+          format: uri
+        retrieved_at:
+          type: string
+          format: date
+        review_status:
+          type: string
+          enum: [pending, reviewed]
+
+    AdminStats:
+      type: object
+      required: [period_days, total_requests, by_status, by_language, fallback_rate, feedback, latency_ms]
+      properties:
+        period_days:
+          type: integer
+        total_requests:
+          type: integer
+        by_status:
+          type: object
+          additionalProperties:
+            type: integer
+        by_language:
+          type: object
+          additionalProperties:
+            type: integer
+        fallback_rate:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Share of answers produced with generation_mode extractive.
+        feedback:
+          type: object
+          properties:
+            up:
+              type: integer
+            down:
+              type: integer
+        latency_ms:
+          type: object
+          properties:
+            p50:
+              type: integer
+            p95:
+              type: integer
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [validation_error, rate_limited, not_found, unauthorized, unsupported_language, provider_unavailable, internal_error]
+            message:
+              type: string
+            request_id:
+              type: [string, 'null']

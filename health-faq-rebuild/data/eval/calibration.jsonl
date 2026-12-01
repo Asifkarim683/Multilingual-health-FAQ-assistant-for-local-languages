@@ -1,0 +1,36 @@
+{"id": "cal-en-01", "language": "en", "question": "What are the warning signs of severe dengue?", "expected_source_ids": ["who-dengue-en-001", "who-india-dengue-en-001"], "expected_topic": "vector_borne", "type": "in_scope"}
+{"id": "cal-en-02", "language": "en", "question": "How is oral rehydration solution used for childhood diarrhoea?", "expected_source_ids": ["who-diarrhoea-en-001"], "expected_topic": "diarrhoea_ors", "type": "in_scope"}
+{"id": "cal-en-03", "language": "en", "question": "How can high blood pressure be prevented or controlled?", "expected_source_ids": ["who-hypertension-en-001"], "expected_topic": "hypertension", "type": "in_scope"}
+{"id": "cal-en-04", "language": "en", "question": "Who is at higher risk of severe seasonal influenza complications?", "expected_source_ids": ["who-influenza-en-001"], "expected_topic": "fever_flu", "type": "in_scope"}
+{"id": "cal-en-oos-01", "language": "en", "question": "How do I make crispy vegetable biryani at home?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-en-oos-02", "language": "en", "question": "What is the current share price of Tata Motors?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-hi-01", "language": "hi", "question": "डेंगू बुखार से बचाव के उपाय क्या हैं?", "expected_source_ids": ["who-dengue-hi-001"], "expected_topic": "vector_borne", "type": "in_scope"}
+{"id": "cal-hi-02", "language": "hi", "question": "दस्त और पानी की कमी होने पर क्या करना चाहिए?", "expected_source_ids": ["who-diarrhoea-hi-001"], "expected_topic": "diarrhoea_ors", "type": "in_scope"}
+{"id": "cal-hi-03", "language": "hi", "question": "मधुमेह नियंत्रित रखने के लिए जीवनशैली में क्या बदलाव करें?", "expected_source_ids": ["who-diabetes-hi-001"], "expected_topic": "diabetes", "type": "in_scope"}
+{"id": "cal-hi-04", "language": "hi", "question": "खून की कमी या एनीमिया से बचने के लिए क्या खाएं?", "expected_source_ids": ["who-anaemia-hi-001"], "expected_topic": "nutrition_anaemia", "type": "in_scope"}
+{"id": "cal-hi-oos-01", "language": "hi", "question": "स्वादिष्ट मटर पनीर बनाने की विधि बताइए?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-hi-oos-02", "language": "hi", "question": "कल क्रिकेट मैच में किस टीम ने जीत हासिल की?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-or-01", "language": "or", "question": "ଡେଙ୍ଗୁ ରୋଗ କିପରି ବ୍ୟାପେ ଏବଂ ଏହାର ଲକ୍ଷଣ କଣ?", "expected_source_ids": ["who-dengue-or-001"], "expected_topic": "vector_borne", "type": "in_scope"}
+{"id": "cal-or-02", "language": "or", "question": "ତରଳ ଝାଡ଼ା ଓ ଜଳକ୍ଷୟ ରୋକିବା ପାଇଁ ଓଆରଏସ୍ କିପରି ଦିଆଯାଏ?", "expected_source_ids": ["who-diarrhoea-or-001"], "expected_topic": "diarrhoea_ors", "type": "in_scope"}
+{"id": "cal-or-03", "language": "or", "question": "ଉଚ୍ଚ ରକ୍ତଚାପ କମାଇବା ପାଇଁ ଖାଦ୍ୟ ଓ ଜୀବନଶୈଳୀ କଣ ହେବା ଉଚିତ?", "expected_source_ids": ["who-hypertension-or-001"], "expected_topic": "hypertension", "type": "in_scope"}
+{"id": "cal-or-04", "language": "or", "question": "ନବଜାତ ଶିଶୁକୁ କେଉଁ ସମୟରେ ଟିକା ଦିଆଯାଏ?", "expected_source_ids": ["mohfw-immunisation-or-001"], "expected_topic": "immunisation", "type": "in_scope"}
+{"id": "cal-or-oos-01", "language": "or", "question": "ଓଡ଼ିଶାର ପ୍ରସିଦ୍ଧ ଡାଲମା ତରକାରୀ କିପରି ରାନ୍ଧିବା?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-or-oos-02", "language": "or", "question": "ଆଜିର ସୁନା ଦର କେତେ ଅଛି?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-bn-01", "language": "bn", "question": "ডেঙ্গু জ্বরের বিপদ সংকেতগুলি কী কী?", "expected_source_ids": ["who-dengue-bn-001"], "expected_topic": "vector_borne", "type": "in_scope"}
+{"id": "cal-bn-02", "language": "bn", "question": "ডায়রিয়ায় ওআরএস ব্যবহারের নিয়ম কী?", "expected_source_ids": ["who-diarrhoea-bn-001"], "expected_topic": "diarrhoea_ors", "type": "in_scope"}
+{"id": "cal-bn-03", "language": "bn", "question": "গর্ভাবস্থায় প্রসবপূর্ব পরীক্ষা ও যত্ন কেন জরুরি?", "expected_source_ids": ["mohfw-maternal-bn-001"], "expected_topic": "maternal_care", "type": "in_scope"}
+{"id": "cal-bn-04", "language": "bn", "question": "রক্তাল্পতা বা অ্যানিমিয়া প্রতিরোধে কী খাবার খাওয়া উচিত?", "expected_source_ids": ["who-anaemia-bn-001"], "expected_topic": "nutrition_anaemia", "type": "in_scope"}
+{"id": "cal-bn-oos-01", "language": "bn", "question": "ইলিশ মাছ ভাপা বানানোর সহজ রেসিপি বলুন?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-bn-oos-02", "language": "bn", "question": "আগামীকাল কলকাতায় আবহাওয়া কেমন থাকবে?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-te-01", "language": "te", "question": "డెంగ్యూ మరియు మలేరియా దోమల నివారణ చర్యలు ఏమిటి?", "expected_source_ids": ["who-dengue-te-001"], "expected_topic": "vector_borne", "type": "in_scope"}
+{"id": "cal-te-02", "language": "te", "question": "మధుమేహం నియంత్రణకు ఆహార నియమాలు ఏమిటి?", "expected_source_ids": ["who-diabetes-te-001"], "expected_topic": "diabetes", "type": "in_scope"}
+{"id": "cal-te-03", "language": "te", "question": "శిశువులకు వేసే ముఖ్యమైన టీకాలు ఏవి?", "expected_source_ids": ["mohfw-immunisation-te-001"], "expected_topic": "immunisation", "type": "in_scope"}
+{"id": "cal-te-04", "language": "te", "question": "జలుబు మరియు కాలానుగుణ జ్వరం వచ్చినప్పుడు ఎప్పుడు డాక్టర్‌ను కలవాలి?", "expected_source_ids": ["who-influenza-te-001"], "expected_topic": "fever_flu", "type": "in_scope"}
+{"id": "cal-te-oos-01", "language": "te", "question": "హైదరాబాదీ బిర్యానీ ఇంట్లో ఎలా తయారు చేయాలి?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-te-oos-02", "language": "te", "question": "ఈ వారం కొత్త తెలుగు సినిమాలు ఏవి విడుదలయ్యాయి?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-ta-01", "language": "ta", "question": "டெங்கு காய்ச்சலின் அறிகுறிகள் மற்றும் தடுப்பு முறைகள் என்ன?", "expected_source_ids": ["who-dengue-ta-001"], "expected_topic": "vector_borne", "type": "in_scope"}
+{"id": "cal-ta-02", "language": "ta", "question": "வயிற்றுப்போக்கின் போது ORS கரைசல் ஏன் முக்கியம்?", "expected_source_ids": ["who-diarrhoea-ta-001"], "expected_topic": "diarrhoea_ors", "type": "in_scope"}
+{"id": "cal-ta-03", "language": "ta", "question": "உயர் இரத்த அழுத்தத்தை குறைக்க உப்பு அளவு எவ்வளவு குறைக்க வேண்டும்?", "expected_source_ids": ["who-hypertension-ta-001"], "expected_topic": "hypertension", "type": "in_scope"}
+{"id": "cal-ta-04", "language": "ta", "question": "கர்ப்பிணிப் பெண்களுக்கு ரத்த சோகை வராமல் தடுக்க என்ன உணவுகள் உதவும்?", "expected_source_ids": ["who-anaemia-ta-001", "mohfw-maternal-ta-001"], "expected_topic": "nutrition_anaemia", "type": "in_scope"}
+{"id": "cal-ta-oos-01", "language": "ta", "question": "சென்னை தோசை மாவு வீட்டில் அரைப்பது எப்படி?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "cal-ta-oos-02", "language": "ta", "question": "நேற்றைய கிரிக்கெட் போட்டியில் யார் வெற்றி பெற்றார்கள்?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}

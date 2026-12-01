@@ -1,0 +1,715 @@
+- source_id: who-dengue-en-001
+  title: Dengue and severe dengue
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+  language: en
+  topic: vector_borne
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:4a3feb3a14e772724f0d247879940a7f17e1b862c90c1e23ae89839778ceb3d3
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-malaria-en-001
+  title: Malaria
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/malaria
+  language: en
+  topic: vector_borne
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:fac9804754e0d61bec66a79d6052ca9aa187ed200ee8ce9900c65686ca3bd602
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-india-dengue-en-001
+  title: Dengue in the South-East Asia Region
+  authority: WHO
+  url: https://www.who.int/india/health-topics/dengue
+  language: en
+  topic: vector_borne
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:178342c7517f0a2d00bef4e8b0e12fbd98b636abe5ec7486f37cdc02c9517687
+  license_note: WHO India / SEARO health topic guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diarrhoea-en-001
+  title: Diarrhoeal disease
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease
+  language: en
+  topic: diarrhoea_ors
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:767b0eca0bb1f217043f6329760537f9af11a107e23f6ca804820b1e0fbbd5a1
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-drinking-water-en-001
+  title: Drinking-water
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/drinking-water
+  language: en
+  topic: diarrhoea_ors
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:4bb639a8a7b55a59a4df5a10fb39e73f2d66f70910fcda92d8842bbbe8180568
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diabetes-en-001
+  title: Diabetes
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diabetes
+  language: en
+  topic: diabetes
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:28bc2fa3050e4f28b6ba68326ddbcad38674b55a3d31826062bef08861be48ca
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-india-diabetes-en-001
+  title: Diabetes in India
+  authority: WHO
+  url: https://www.who.int/india/health-topics/diabetes
+  language: en
+  topic: diabetes
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:08ec7cad983375ab0eb4585c09e952e26c55150eec1c6c0b8939d958a33cef04
+  license_note: WHO India health topic guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-hypertension-en-001
+  title: Hypertension
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/hypertension
+  language: en
+  topic: hypertension
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:ad8ff1705d69dfa68b5be9df627f0f513ffe83c4ed356bc63927caa5eb146f71
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-immunisation-en-001
+  title: Immunization coverage
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/immunization-coverage
+  language: en
+  topic: immunisation
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:4a72a151373c20f2ae10a44fd8f9923cf65ffa98a4ad088ca0cff49a56319e16
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: nhm-immunisation-en-001
+  title: Universal Immunization Programme (UIP)
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=824&lid=220
+  language: en
+  topic: immunisation
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:07ee16c5d7b9a02dab1f2d3c8fd995c8b399c68eda081883e265afedf5505347
+  license_note: Government of India NHM public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-maternal-en-001
+  title: Maternal mortality and antenatal care
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/maternal-mortality
+  language: en
+  topic: maternal_care
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:c704765aa1dfc9bba974880915b7f17add6edbbd257f0c363e64fae83af042d4
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: nhm-maternal-en-001
+  title: Maternal Health (RMNCH+A and SUMAN)
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=822&lid=218
+  language: en
+  topic: maternal_care
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:97485925ce2abfc504585db8d113079a753bf2408961eaddb0035cd1bd3814bb
+  license_note: Government of India NHM public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-anaemia-en-001
+  title: Anaemia
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/anaemia
+  language: en
+  topic: nutrition_anaemia
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:3fcf02969c6eac7513c7823fca75752c1c96390138c5798819ca18e211c9e4d7
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-healthy-diet-en-001
+  title: Healthy diet
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+  language: en
+  topic: nutrition_anaemia
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:459fc4e56e0b79710c55ed5768901c130cc87b981890266abac6905034ef9d4e
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-influenza-en-001
+  title: Influenza (seasonal)
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+  language: en
+  topic: fever_flu
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:46f8954d81f866737c7e54037af1b0aec56613b3ff3bccac7ea7fa2d45b841c2
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-dengue-hi-001
+  title: डेंगू बुखार के लक्षण, बचाव एवं नियंत्रण
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+  language: hi
+  topic: vector_borne
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:141b55790bae34c07bbbc16ede83174d6abfa186d9d2185ca11cfe74e8a95b66
+  license_note: Translated from WHO and NVBDCP public health guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-dengue-or-001
+  title: ଡେଙ୍ଗୁ ଜ୍ୱରର ଲକ୍ଷଣ, ନିରାକରଣ ଓ ପ୍ରତିକାର
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+  language: or
+  topic: vector_borne
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:dddc8f612b755b7c8efca357c099c7e060a9d1dcb51339acd0373468362e5be2
+  license_note: Translated from WHO and NVBDCP public health guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diabetes-hi-001
+  title: मधुमेह (डायबिटीज) के लक्षण, आहार एवं जीवनशैली
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diabetes
+  language: hi
+  topic: diabetes
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:e6f8e515cf61a66bafa372125d83f2fa90e581df6aeee986d2995991fc98772e
+  license_note: Translated from WHO diabetes guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diabetes-or-001
+  title: ମଧୁମେହ (ଡାଇବେଟିସ୍) ରୋକିବା ଓ ଜୀବନଶୈଳୀ ପରିଚାଳନା
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diabetes
+  language: or
+  topic: diabetes
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:f894b10c05217417f1f8b5c5c90f9d7fa9f07cf7a63df8e43b905ca14c629032
+  license_note: Translated from WHO diabetes guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-hypertension-hi-001
+  title: उच्च रक्तचाप (हाई ब्लड प्रेशर) नियंत्रण एवं जीवनशैली
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/hypertension
+  language: hi
+  topic: hypertension
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:5500804d3c1d372c4dec4ca226af93cba9abdec1f04b32ce7479c36f0c0fec22
+  license_note: Translated from WHO hypertension guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-hypertension-or-001
+  title: ଉଚ୍ଚ ରକ୍ତଚାପ (ହାଇ ବିପି) ନିୟନ୍ତ୍ରଣ ଓ ସ୍ୱାସ୍ଥ୍ୟକର ଜୀବନଶୈଳୀ
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/hypertension
+  language: or
+  topic: hypertension
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:74da4c19f52aedcebec31b7c26739d42826ddd1dea47ccc8b05dd88b25b4e7f1
+  license_note: Translated from WHO hypertension guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: mohfw-immunisation-hi-001
+  title: राष्ट्रीय टीकाकरण सारणी (भारत सरकार)
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=824&lid=220
+  language: hi
+  topic: immunisation
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:20f115b4a7bce18b6cd12187b5fc03bf37d50201980bb6c48905313026f5caa6
+  license_note: Translated from MoHFW NHM immunization guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: mohfw-immunisation-or-001
+  title: ଜାତୀୟ ଟୀକାକରଣ କାର୍ଯ୍ୟସୂଚୀ (ଭାରତ ସରକାର)
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=824&lid=220
+  language: or
+  topic: immunisation
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:2e7456cd3ee05551fba3ce1eba0168fabb2ff4119143d331f1548eace29e22dc
+  license_note: Translated from MoHFW NHM immunization guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: mohfw-maternal-hi-001
+  title: मातृ स्वास्थ्य एवं गर्भावस्था की देखभाल (PMSMA)
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=822&lid=218
+  language: hi
+  topic: maternal_care
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:62f0334bfaa1e7acbb330c5104bbc128b14269d1cab6785109a8597f87619095
+  license_note: Translated from MoHFW NHM maternal health guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: mohfw-maternal-or-001
+  title: ମାତୃ ସ୍ୱାସ୍ଥ୍ୟ ଏବଂ ଗର୍ଭାବସ୍ଥା ଯତ୍ନ ପରାମର୍ଶ
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=822&lid=218
+  language: or
+  topic: maternal_care
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:2f69d1c5c462fc8ef6923ab5616e590796464ea58693920a1502d47f3e6c7b30
+  license_note: Translated from MoHFW NHM maternal health guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-anaemia-hi-001
+  title: पोषण और एनीमिया (खून की कमी) की रोकथाम
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/anaemia
+  language: hi
+  topic: nutrition_anaemia
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:09af59d58033c07adfcad4a3c9779faee956e7575252fbfedab25409bc67ce03
+  license_note: Translated from WHO anaemia and nutrition guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-anaemia-or-001
+  title: ପୁଷ୍ଟିକର ଖାଦ୍ୟ ଏବଂ ରକ୍ତହୀନତା (ଆନେମିଆ) ନିରାକରଣ
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/anaemia
+  language: or
+  topic: nutrition_anaemia
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:a4395286be09f12934a4889ac94c67df49afe6eb9bc417d6134984fc522e07dd
+  license_note: Translated from WHO anaemia and nutrition guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diarrhoea-hi-001
+  title: दस्त रोग, निर्जलीकरण और ओआरएस (ORS) बनाने की विधि
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease
+  language: hi
+  topic: diarrhoea_ors
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:d2a4b95f4515814cf056ce0bfdcf5a36d51d79206ec8242c1e991ead6ffa0aff
+  license_note: Translated from WHO diarrhoeal disease guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diarrhoea-or-001
+  title: ତରଳ ଝାଡ଼ା, ଜଳକ୍ଷୟ ଏବଂ ଓଆରଏସ୍ (ORS) ପ୍ରସ୍ତୁତି ପ୍ରଣାଳୀ
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease
+  language: or
+  topic: diarrhoea_ors
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:6362a0d71083d4864715e596b1f743c6e32cdca0f086ec44e89f6d714561bf28
+  license_note: Translated from WHO diarrhoeal disease guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-influenza-hi-001
+  title: 'मौसमी फ्लू एवं मौसमी बुखार: देखभाल और खतरे के संकेत'
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+  language: hi
+  topic: fever_flu
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:f7e9f83c2cabb41b022690576a08bc828b8a2f1384c0193fd50af7a00281071f
+  license_note: Translated from WHO seasonal influenza guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-influenza-or-001
+  title: 'ଋତୁକାଳୀନ ଫ୍ଲୁ ଏବଂ ଜ୍ୱର: ପ୍ରାଥମିକ ଯତ୍ନ ଓ ବିପଦ ସଙ୍କେତ'
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+  language: or
+  topic: fever_flu
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:958e3d9c7354d317ed0ad843012d6a318ebd6f028f63a93ecec7897cef744f4a
+  license_note: Translated from WHO seasonal influenza guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-dengue-bn-001
+  title: 'ডেঙ্গু ও ম্যালেরিয়া: লক্ষণ, প্রতিরোধ ও সতর্কবার্তা'
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+  language: bn
+  topic: vector_borne
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:fba34bec6e1150d1e6d8813716ce98a3ddb063507a4e70718288ca496693d4ae
+  license_note: Translated from WHO and NVBDCP public health guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diarrhoea-bn-001
+  title: ডায়রিয়া ব্যবস্থাপনা এবং ওআরএস (ORS) প্রস্তুত প্রণালী
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease
+  language: bn
+  topic: diarrhoea_ors
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:67c20731a707e70e9317154fa04824cf221950f67a1cc49397e8f761785b53f2
+  license_note: Translated from WHO diarrhoeal disease guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diabetes-bn-001
+  title: ডায়াবেটিস নিয়ন্ত্রণ ও স্বাস্থ্যকর জীবনযাপন নির্দেশিকা
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diabetes
+  language: bn
+  topic: diabetes
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:0747b0aa9f10b2e331b775d7c9c7595bc62679ed837d8ab32126ef344f2beab7
+  license_note: Translated from WHO diabetes guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-hypertension-bn-001
+  title: 'উচ্চ রক্তচাপ (হাইপারটেনশন): নিয়ন্ত্রণ ও হৃদরোগ সুরক্ষা'
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/hypertension
+  language: bn
+  topic: hypertension
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:6b28a1e3bd48a38b4a0d17a9640461c21e292ec64fbf3673b13218955106eaae
+  license_note: Translated from WHO hypertension guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: mohfw-immunisation-bn-001
+  title: জাতীয় সার্বজনীন টিকাদান কর্মসূচি নির্দেশিকা
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=824&lid=220
+  language: bn
+  topic: immunisation
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:82d6e2d6f651478a9a8e7f1bb3e8becc20120d04dd355b040b12f537ceb42443
+  license_note: Translated from MoHFW NHM immunization guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: mohfw-maternal-bn-001
+  title: প্রসবপূর্ব যত্ন (ANC) ও নিরাপদ মাতৃত্ব নির্দেশিকা
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=822&lid=218
+  language: bn
+  topic: maternal_care
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:a1fc7bf7d7cd335ffb33a516adb2806b96d40dd45f73318b9a6e39683d4763e3
+  license_note: Translated from MoHFW NHM maternal health guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-anaemia-bn-001
+  title: পুষ্টি সচেতনতা ও রক্তস্বল্পতা (অ্যানিমিয়া) দূরীকরণ
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/anaemia
+  language: bn
+  topic: nutrition_anaemia
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:956ceec31c63fd678fec356ce3a2c2aad5dcd494bf4deac7a51d32fd67e9d89d
+  license_note: Translated from WHO anaemia and nutrition guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-influenza-bn-001
+  title: মৌসুমি জ্বর, ফ্লু ও সানস্ট্রোক / হিটওয়েভ থেকে সুরক্ষা
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+  language: bn
+  topic: fever_flu
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:3f8b05c5c2bbd6c4af7ed8056bc286501023ed65fe263f6f29afb97f97bcf6f8
+  license_note: Translated from WHO seasonal influenza guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-dengue-te-001
+  title: డెంగ్యూ మరియు మలేరియా వ్యాధుల నివారణ మరియు లక్షణాలు
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+  language: te
+  topic: vector_borne
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:a2568c62361d09eb3a9b6fcbfec9aff9c227f5242eb6d58ac6c9156ec67c018a
+  license_note: Translated from WHO and NVBDCP public health guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diarrhoea-te-001
+  title: అతిసారం (డయేరియా) మరియు ఓఆర్ఎస్ (ORS) తయారీ విధానం
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease
+  language: te
+  topic: diarrhoea_ors
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:73fb8c685e3734f576f389cc7c0504ef0e65ed362388ef88eae2afe813f91b21
+  license_note: Translated from WHO diarrhoeal disease guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diabetes-te-001
+  title: మధుమేహం (డయాబెటిస్) నియంత్రణ మరియు జీవనశైలి మార్పులు
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diabetes
+  language: te
+  topic: diabetes
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:5aa2f3a0df833b4c85e0be0b840769178471654481db14e36e0092aea3ccd58e
+  license_note: Translated from WHO diabetes guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-hypertension-te-001
+  title: అధిక రక్తపోటు (హైపర్‌టెన్షన్) మరియు గుండె ఆరోగ్యం
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/hypertension
+  language: te
+  topic: hypertension
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:0b5c90a90283b027e1f375562d1935f9918950852bbf5f79a3defb5426f9a360
+  license_note: Translated from WHO hypertension guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: mohfw-immunisation-te-001
+  title: జాతీయ సార్వత్రిక టీకాల పట్టిక (యూనివర్సల్ ఇమ్యునైజేషన్)
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=824&lid=220
+  language: te
+  topic: immunisation
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:b7bd3e828ff9fc1aec05ce7eeabadad3c3fc0dc219125682899c0b18e90460c1
+  license_note: Translated from MoHFW NHM immunization guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: mohfw-maternal-te-001
+  title: గర్భిణీ స్త్రీల ఆరోగ్య సంరక్షణ (ANC) మరియు సురక్షిత ప్రసవం
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=822&lid=218
+  language: te
+  topic: maternal_care
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:f404643b591399a2f997e06f937f009147bafa4f6816a94c658e1e70dc8f4dc5
+  license_note: Translated from MoHFW NHM maternal health guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-anaemia-te-001
+  title: పోషకాహారం మరియు రక్తహీనత (అనీమియా) నివారణ
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/anaemia
+  language: te
+  topic: nutrition_anaemia
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:5e7a63e08ec8f6ede72576472bd92988ef75d583caba992bcebc9afef66061cc
+  license_note: Translated from WHO anaemia and nutrition guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-influenza-te-001
+  title: కాలానుగుణ ఫ్లూ మరియు వడదెబ్బ (హీట్‌వేవ్) రక్షణ
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+  language: te
+  topic: fever_flu
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:c5a3b20303da77fb675bc45c699707208b7062755ee8f07b5af230d1c45ceb44
+  license_note: Translated from WHO seasonal influenza guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-dengue-ta-001
+  title: 'டெங்கு மற்றும் மலேரியா: அறிகுறிகள், தடுப்பு மற்றும் எச்சரிக்கை அறிகுறிகள்'
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+  language: ta
+  topic: vector_borne
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:29f5aaf2b71a474eba273ed2e5a864c70b032732eb842928db2b9380aa0c59ea
+  license_note: Translated from WHO and NVBDCP public health guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diarrhoea-ta-001
+  title: வயிற்றுப்போக்கு மேலாண்மை மற்றும் ஓ.ஆர்.எஸ் (ORS) தயாரிக்கும் முறை
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease
+  language: ta
+  topic: diarrhoea_ors
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:ab03c8273fbddf9b8b0f907047b8e09310834012cc3131125ab213c94b708a3c
+  license_note: Translated from WHO diarrhoeal disease guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-diabetes-ta-001
+  title: நீரிழிவு நோய் (சர்க்கரை நோய்) மேலாண்மை மற்றும் வாழ்க்கை முறை மாற்றங்கள்
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/diabetes
+  language: ta
+  topic: diabetes
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:8b991aefd27ceef00db651df7c494fb2aaf2402e7d1097e497ce6bef18355cd4
+  license_note: Translated from WHO diabetes guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-hypertension-ta-001
+  title: உயர் இரத்த அழுத்தம் (ஹைபர்டென்ஷன்) கட்டுப்பாடு மற்றும் இதய பாதுகாப்பு
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/hypertension
+  language: ta
+  topic: hypertension
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:82cc2504034c2622184d043a13aca212359dfa5fcf5fb6c3b827701d3dee2ca4
+  license_note: Translated from WHO hypertension guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: mohfw-immunisation-ta-001
+  title: தேசிய விரிவுபடுத்தப்பட்ட தடுப்பூசி அட்டவணை
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=824&lid=220
+  language: ta
+  topic: immunisation
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:ab76937b6555762200e85ebc2ac2420b3d5ff30f15852015ed4541c40b1937a9
+  license_note: Translated from MoHFW NHM immunization guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: mohfw-maternal-ta-001
+  title: கர்ப்பகால பராமரிப்பு (ANC) மற்றும் பாதுகாப்பான தாய்மை
+  authority: MoHFW
+  url: https://nhm.gov.in/index1.php?lang=1&level=2&sublinkid=822&lid=218
+  language: ta
+  topic: maternal_care
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:f1ef7558439caf07a6d4f6381fac1a9f3c56917b0457c36a9a941013d8a30c43
+  license_note: Translated from MoHFW NHM maternal health guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-anaemia-ta-001
+  title: ஊட்டச்சத்து விழிப்புணர்வு மற்றும் இரத்த சோகை (அனீமியா) தடுப்பு
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/anaemia
+  language: ta
+  topic: nutrition_anaemia
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:91d1dc55567ac92a7eb72ba1e4b5428d7ea314f825dc29dfe298db1f1e6982a2
+  license_note: Translated from WHO anaemia and nutrition guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-influenza-ta-001
+  title: பருவகால காய்ச்சல் மற்றும் வெப்ப அலை (சன்ஸ்ட்ரோக்) பாதுகாப்பு
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)
+  language: ta
+  topic: fever_flu
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:de2435350ea2b0516769d2721f0185da5a44f2b1ea7aca9ba105d1c1a9c67d91
+  license_note: Translated from WHO seasonal influenza guidance with attribution
+  origin: translated
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null

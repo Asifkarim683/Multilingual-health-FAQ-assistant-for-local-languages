@@ -1,0 +1,450 @@
+version: "2.0"
+
+languages:
+  en:
+    name: English
+    native_name: English
+    script: Latin
+    font: "Inter, system-ui, sans-serif"
+    status: stable
+    speech_recognition_locale: en-IN
+    tts:
+      provider: gtts
+      code: en
+    disclaimer: "This assistant provides general public health information from verified sources only. It does not diagnose, prescribe, or give medication dosages. Always consult a doctor or healthcare worker for medical advice. In an emergency, call 112 or 108."
+    emergency:
+      message: "Your question indicates a potential medical emergency. Please seek immediate medical care or call emergency services."
+      numbers: ["112", "108"]
+    refusal:
+      dosage: "I cannot provide medication dosages or prescriptions. Please consult a qualified doctor or pharmacist."
+      diagnosis: "I cannot diagnose medical conditions. Please visit a qualified doctor or healthcare worker for evaluation."
+    out_of_scope: "I could not find verified information for this question in my public health sources. Please rephrase your health question or consult a doctor."
+    emergency_keywords:
+      - "chest pain"
+      - "heart attack"
+      - "difficulty breathing"
+      - "cannot breathe"
+      - "cant breathe"
+      - "unconscious"
+      - "severe bleeding"
+      - "profuse bleeding"
+      - "poisoning"
+      - "convulsion"
+      - "seizure"
+      - "stroke"
+      - "suicide"
+      - "choking"
+    example_questions:
+      - "What are the early warning signs and symptoms of dengue?"
+      - "How should Oral Rehydration Solution (ORS) be prepared for diarrhea?"
+      - "What is the recommended immunization schedule for an infant in the first 6 months?"
+      - "What dietary and lifestyle habits help control high blood pressure?"
+    quick_topics:
+      - label: "Dengue signs"
+        question: "What are the early warning signs and symptoms of dengue?"
+      - label: "ORS for diarrhoea"
+        question: "How should Oral Rehydration Solution (ORS) be prepared for diarrhea?"
+      - label: "Child vaccines"
+        question: "What is the recommended immunization schedule for an infant in the first 6 months?"
+      - label: "Blood pressure"
+        question: "What dietary and lifestyle habits help control high blood pressure?"
+      - label: "Diabetes care"
+        question: "What lifestyle steps help prevent and manage type 2 diabetes?"
+    ui_strings:
+      app_title: "Multilingual Health FAQ Assistant"
+      input_placeholder: "Ask a health question (for example dengue, ORS, vaccines)..."
+      send: "Send"
+      clear: "Clear input"
+      mic_start: "Speak question"
+      mic_stop: "Stop listening"
+      mic_blocked: "Microphone access is blocked. Please type your question."
+      listen: "Listen"
+      pause: "Pause"
+      stop: "Stop"
+      thumbs_up: "Helpful"
+      thumbs_down: "Not helpful"
+      feedback_thanks: "Thank you"
+      loading: "Searching verified guidance..."
+      loading_long: "Still working..."
+      retry: "Retry"
+      error_network: "Could not reach the server. Please check your connection and try again."
+      error_rate_limit: "Too many requests. Please try again in a moment."
+      error_server: "Something went wrong on the server. Please try again."
+      about_title: "About this assistant"
+      about_body: "This assistant answers everyday public health questions using curated documents from WHO, MoHFW, ICMR, and state health portals. It does not diagnose, prescribe, or provide medication dosages. Question text is sent to a third-party AI provider only to generate grounded answers, and no personal data or raw questions are stored."
+      sources_title: "Verified sources"
+      experimental_notice: "This language is experimental. Please verify with a health worker."
+      simplified_notice: "This is a simplified answer from our sources."
+      interpreted_as: "Interpreted as"
+      read_in: "Read in"
+      call_112: "Call 112"
+      call_108: "Call 108"
+
+  hi:
+    name: Hindi
+    native_name: हिन्दी
+    script: Devanagari
+    font: '"Noto Sans Devanagari", sans-serif'
+    status: experimental
+    speech_recognition_locale: hi-IN
+    tts:
+      provider: gtts
+      code: hi
+    disclaimer: "यह सहायक केवल सत्यापित स्रोतों से सामान्य जन स्वास्थ्य जानकारी प्रदान करता है। यह रोग का निदान, नुस्खा या दवा की खुराक नहीं बताता। चिकित्सीय सलाह के लिए हमेशा डॉक्टर से संपर्क करें। आपात स्थिति में 112 या 108 पर कॉल करें।"
+    emergency:
+      message: "आपके प्रश्न से गंभीर आपातकालीन स्थिति का संकेत मिलता है। कृपया तुरंत नजदीकी अस्पताल जाएं या आपातकालीन सेवा को कॉल करें।"
+      numbers: ["112", "108"]
+    refusal:
+      dosage: "मैं दवा की खुराक या नुस्खा नहीं बता सकता। कृपया किसी योग्य डॉक्टर या फार्मासिस्ट से सलाह लें।"
+      diagnosis: "मैं बीमारी का निदान नहीं कर सकता। कृपया जांच के लिए योग्य डॉक्टर से मिलें।"
+    out_of_scope: "मुझे अपने सत्यापित स्वास्थ्य स्रोतों में इस प्रश्न की जानकारी नहीं मिली। कृपया स्वास्थ्य से जुड़ा प्रश्न पूछें या डॉक्टर से सलाह लें।"
+    emergency_keywords:
+      - "सीने में दर्द"
+      - "हार्ट अटैक"
+      - "सांस लेने में तकलीफ"
+      - "सांस फूलना"
+      - "बेहोश"
+      - "बेहोशी"
+      - "तेज खून बहना"
+      - "जहर"
+      - "दौरा पड़ना"
+      - "स्ट्रोक"
+      - "आत्महत्या"
+    example_questions:
+      - "डेंगू बुखार के मुख्य लक्षण क्या हैं और इससे कैसे बचें?"
+      - "दस्त और उल्टी होने पर ओआरएस (ORS) का घोल कैसे बनाएं?"
+      - "शिशु के जन्म के पहले 6 महीनों में कौन-से टीके लगवाने चाहिए?"
+      - "उच्च रक्तचाप (हाई बीपी) को नियंत्रित करने के लिए क्या खाना चाहिए?"
+    quick_topics:
+      - label: "डेंगू के लक्षण"
+        question: "डेंगू बुखार के मुख्य लक्षण क्या हैं और इससे कैसे बचें?"
+      - label: "ओआरएस (ORS)"
+        question: "दस्त और उल्टी होने पर ओआरएस (ORS) का घोल कैसे बनाएं?"
+      - label: "शिशु टीकाकरण"
+        question: "शिशु के जन्म के पहले 6 महीनों में कौन-से टीके लगवाने चाहिए?"
+      - label: "हाई बीपी"
+        question: "उच्च रक्तचाप (हाई बीपी) को नियंत्रित करने के लिए क्या खाना चाहिए?"
+      - label: "मधुमेह देखभाल"
+        question: "टाइप 2 मधुमेह को रोकने और नियंत्रित करने के लिए क्या जीवनशैली अपनाएं?"
+    ui_strings:
+      app_title: "बहुभाषी स्वास्थ्य प्रश्नोत्तरी सहायक"
+      input_placeholder: "स्वास्थ्य संबंधी प्रश्न पूछें (उदाहरण: डेंगू, ओआरएस, टीकाकरण)..."
+      send: "भेजें"
+      clear: "साफ करें"
+      mic_start: "बोलकर पूछें"
+      mic_stop: "सुनना बंद करें"
+      mic_blocked: "माइक्रोफोन की अनुमति बंद है। कृपया अपना प्रश्न टाइप करें।"
+      listen: "सुनें"
+      pause: "रोकें"
+      stop: "बंद करें"
+      thumbs_up: "उपयोगी"
+      thumbs_down: "उपयोगी नहीं"
+      feedback_thanks: "धन्यवाद"
+      loading: "सत्यापित जानकारी खोजी जा रही है..."
+      loading_long: "कृपया प्रतीक्षा करें..."
+      retry: "पुनः प्रयास करें"
+      error_network: "सर्वर से संपर्क नहीं हो सका। कृपया इंटरनेट जांचें और फिर प्रयास करें।"
+      error_rate_limit: "बहुत अधिक अनुरोध भेजे गए हैं। कृपया थोड़ी देर बाद प्रयास करें।"
+      error_server: "सर्वर में कोई समस्या हुई। कृपया पुनः प्रयास करें।"
+      about_title: "इस सहायक के बारे में"
+      about_body: "यह सहायक WHO, MoHFW, ICMR और राज्य स्वास्थ्य स्रोतों से सत्यापित सामान्य स्वास्थ्य जानकारी देता है। यह निदान, नुस्खा या दवा की खुराक नहीं देता। उत्तर बनाने के लिए प्रश्न पाठ बाहरी एआई प्रदाता को भेजा जाता है, लेकिन कोई व्यक्तिगत डेटा या प्रश्न संग्रहीत नहीं किया जाता।"
+      sources_title: "सत्यापित स्रोत"
+      experimental_notice: "यह भाषा प्रायोगिक स्तर पर है। कृपया स्वास्थ्य कार्यकर्ता से पुष्टि करें।"
+      simplified_notice: "यह हमारे स्रोतों से लिया गया एक सरल उत्तर है।"
+      interpreted_as: "समझा गया विषय"
+      read_in: "भाषा बदलें"
+      call_112: "112 पर कॉल करें"
+      call_108: "108 पर कॉल करें"
+
+  or:
+    name: Odia
+    native_name: ଓଡ଼ିଆ
+    script: Odia
+    font: '"Noto Sans Oriya", sans-serif'
+    status: experimental
+    speech_recognition_locale: or-IN
+    tts: null
+    disclaimer: "ଏହି ସହାୟକ କେବଳ ସତ୍ୟାପିତ ଉତ୍ସରୁ ସାଧାରଣ ସ୍ୱାସ୍ଥ୍ୟ ସୂଚନା ପ୍ରଦାନ କରେ। ଏହା ରୋଗ ନିର୍ଣ୍ଣୟ, ଔଷଧ ପ୍ରେସକ୍ରିପସନ୍ କିମ୍ବା ମାତ୍ରା ପ୍ରଦାନ କରେ ନାହିଁ। ଚିକିତ୍ସା ପରାମର୍ଶ ପାଇଁ ଡାକ୍ତରଙ୍କୁ ଦେଖାନ୍ତୁ। ଜରୁରୀକାଳୀନ ପରିସ୍ଥିତିରେ ୧୧୨ କିମ୍ବା ୧୦୮ କୁ କଲ୍ କରନ୍ତୁ।"
+    emergency:
+      message: "ଆପଣଙ୍କ ପ୍ରଶ୍ନରୁ ଜରୁରୀକାଳୀନ ସ୍ୱାସ୍ଥ୍ୟ ପରିସ୍ଥିତି ଜଣାପଡୁଛି। ଦୟାକରି ତୁରନ୍ତ ଡାକ୍ତରଖାନା ଯାଆନ୍ତୁ କିମ୍ବା ଜରୁରୀକାଳୀନ ନମ୍ବରରେ କଲ୍ କରନ୍ତୁ।"
+      numbers: ["112", "108"]
+    refusal:
+      dosage: "ମୁଁ ଔଷଧର ମାତ୍ରା କିମ୍ବା ପ୍ରେସକ୍ରିପସନ୍ ଦେଇପାରିବି ନାହିଁ। ଦୟାକରି ଡାକ୍ତର କିମ୍ବା ଫାର୍ମାସିଷ୍ଟଙ୍କ ସହ ପରାମର୍ଶ କରନ୍ତୁ।"
+      diagnosis: "ମୁଁ ରୋଗ ନିର୍ଣ୍ଣୟ କରିପାରିବି ନାହିଁ। ଦୟାକରି ପରୀକ୍ଷା ପାଇଁ ଯୋଗ୍ୟ ଡାକ୍ତରଙ୍କୁ ଦେଖାନ୍ତୁ।"
+    out_of_scope: "ଆମ ସତ୍ୟାପିତ ସ୍ୱାସ୍ଥ୍ୟ ଉତ୍ସରେ ଏହି ପ୍ରଶ୍ନର ଉତ୍ତର ମିଳିଲା ନାହିଁ। ଦୟାକରି ସ୍ୱାସ୍ଥ୍ୟ ସମ୍ବନ୍ଧୀୟ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ କିମ୍ବା ଡାକ୍ତରଙ୍କ ପରାମର୍ଶ ନିଅନ୍ତୁ।"
+    emergency_keywords:
+      - "ଛାତିରେ ଯନ୍ତ୍ରଣା"
+      - "ହୃଦଘାତ"
+      - "ନିଶ୍ୱାସ ନେବାରେ କଷ୍ଟ"
+      - "ଅଚେତ"
+      - "ପ୍ରଚୁର ରକ୍ତସ୍ରାବ"
+      - "ବିଷ"
+      - "ବାତ ମାରିବା"
+      - "ଷ୍ଟ୍ରୋକ୍"
+      - "ଆତ୍ମହତ୍ୟା"
+    example_questions:
+      - "ଡେଙ୍ଗୁ ଜ୍ୱରର ପ୍ରମୁଖ ଲକ୍ଷଣଗୁଡ଼ିକ କ'ଣ ଏବଂ ଏଥିରୁ କିପରି ରକ୍ଷା ପାଇବା?"
+      - "ତରଳ ଝାଡ଼ା ହେଲେ ଓଆରଏସ୍ (ORS) ଦ୍ରବଣ କିପରି ପ୍ରସ୍ତୁତ କରାଯାଏ?"
+      - "ନବଜାତ ଶିଶୁ ପାଇଁ ପ୍ରଥମ ୬ ମାସ ମଧ୍ୟରେ କେଉଁ ଟିକା ଦିଆଯାଏ?"
+      - "ଉଚ୍ଚ ରକ୍ତଚାପ ନିୟନ୍ତ୍ରଣ କରିବା ପାଇଁ କି ପ୍ରକାର ଖାଦ୍ୟ ଖାଇବା ଉଚିତ?"
+    quick_topics:
+      - label: "ଡେଙ୍ଗୁ ଲକ୍ଷଣ"
+        question: "ଡେଙ୍ଗୁ ଜ୍ୱରର ପ୍ରମୁଖ ଲକ୍ଷଣଗୁଡ଼ିକ କ'ଣ ଏବଂ ଏଥିରୁ କିପରି ରକ୍ଷା ପାଇବା?"
+      - label: "ଓଆରଏସ୍ (ORS)"
+        question: "ତରଳ ଝାଡ଼ା ହେଲେ ଓଆରଏସ୍ (ORS) ଦ୍ରବଣ କିପରି ପ୍ରସ୍ତୁତ କରାଯାଏ?"
+      - label: "ଶିଶୁ ଟିକା"
+        question: "ନବଜାତ ଶିଶୁ ପାଇଁ ପ୍ରଥମ ୬ ମାସ ମଧ୍ୟରେ କେଉଁ ଟିକା ଦିଆଯାଏ?"
+      - label: "ରକ୍ତଚାପ"
+        question: "ଉଚ୍ଚ ରକ୍ତଚାପ ନିୟନ୍ତ୍ରଣ କରିବା ପାଇଁ କି ପ୍ରକାର ଖାଦ୍ୟ ଖାଇବା ଉଚିତ?"
+      - label: "ମଧୁମେହ ଯତ୍ନ"
+        question: "ଟାଇପ୍ ୨ ମଧୁମେହ ନିୟନ୍ତ୍ରଣ ଓ ପ୍ରତିରୋଧ ପାଇଁ କେଉଁ ଅଭ୍ୟାସ ସାହାଯ୍ୟ କରେ?"
+    ui_strings:
+      app_title: "ବହୁଭାଷୀ ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରଶ୍ନୋତ୍ତର ସହାୟକ"
+      input_placeholder: "ଓଡ଼ିଆରେ ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ (ଯଥା: ଡେଙ୍ଗୁ, ଓଆରଏସ୍, ଟିକା)..."
+      send: "ପଠାନ୍ତୁ"
+      clear: "ସଫା କରନ୍ତୁ"
+      mic_start: "କୁହନ୍ତୁ"
+      mic_stop: "ବନ୍ଦ କରନ୍ତୁ"
+      mic_blocked: "ମାଇକ୍ରୋଫୋନ୍ ଅନୁମତି ବନ୍ଦ ଅଛି। ଦୟାକରି ଟାଇପ୍ କରନ୍ତୁ।"
+      listen: "ଶୁଣନ୍ତୁ"
+      pause: "ଅଟକାନ୍ତୁ"
+      stop: "ବନ୍ଦ କରନ୍ତୁ"
+      thumbs_up: "ସହାୟକ"
+      thumbs_down: "ସହାୟକ ନୁହେଁ"
+      feedback_thanks: "ଧନ୍ୟବାଦ"
+      loading: "ସତ୍ୟାପିତ ତଥ୍ୟ ଖୋଜାଯାଉଛି..."
+      loading_long: "ଦୟାକରି ଅପେକ୍ଷା କରନ୍ତୁ..."
+      retry: "ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ"
+      error_network: "ସର୍ଭର ସହ ଯୋଗାଯୋଗ ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।"
+      error_rate_limit: "ଅଧିକ ଅନୁରୋଧ ପଠାଯାଇଛି। ଦୟାକରି କିଛି ସମୟ ପରେ ଚେଷ୍ଟା କରନ୍ତୁ।"
+      error_server: "ସର୍ଭରରେ ତ୍ରୁଟି ହୋଇଛି। ଦୟାକରି ପୁନଃ ଚେଷ୍ଟା କରନ୍ତୁ।"
+      about_title: "ଏହି ସହାୟକ ବିଷୟରେ"
+      about_body: "ଏହି ସହାୟକ WHO, MoHFW ଏବଂ ରାଜ୍ୟ ସ୍ୱାସ୍ଥ୍ୟ ବିଭାଗର ସତ୍ୟାପିତ ସୂଚନା ଆଧାରରେ ସାଧାରଣ ସ୍ୱାସ୍ଥ୍ୟ ପ୍ରଶ୍ନର ଉତ୍ତର ଦିଏ। ଏହା ରୋଗ ନିର୍ଣ୍ଣୟ କିମ୍ବା ଔଷଧ ମାତ୍ରା ଦିଏ ନାହିଁ। କୌଣସି ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ ସଂରକ୍ଷିତ ହୁଏ ନାହିଁ।"
+      sources_title: "ସତ୍ୟାପିତ ଉତ୍ସ"
+      experimental_notice: "ଏହି ଭାଷା ପରୀକ୍ଷାମୂଳକ ଅଟେ। ଦୟାକରି ସ୍ୱାସ୍ଥ୍ୟ କର୍ମୀଙ୍କ ସହ ଯାଞ୍ଚ କରନ୍ତୁ।"
+      simplified_notice: "ଏହା ଆମ ଉତ୍ସରୁ ନିଆଯାଇଥିବା ଏକ ସରଳ ଉତ୍ତର।"
+      interpreted_as: "ବୁଝାଯାଇଥିବା ବିଷୟ"
+      read_in: "ଭାଷା ବାଛନ୍ତୁ"
+      call_112: "୧୧୨ କୁ କଲ୍ କରନ୍ତୁ"
+      call_108: "୧୦୮ କୁ କଲ୍ କରନ୍ତୁ"
+
+  bn:
+    name: Bengali
+    native_name: বাংলা
+    script: Bengali
+    font: '"Noto Sans Bengali", sans-serif'
+    status: experimental
+    speech_recognition_locale: bn-IN
+    tts:
+      provider: gtts
+      code: bn
+    disclaimer: "এই সহকারী কেবল যাচাইকৃত জনস্বাস্থ্য উৎস থেকে সাধারণ তথ্য দেয়। এটি রোগ নির্ণয়, প্রেসক্রিপশন বা ওষুধের মাত্রা জানায় না। চিকিৎসার জন্য ডাক্তারের পরামর্শ নিন। জরুরি অবস্থায় ১১২ বা ১০৮ নম্বরে কল করুন।"
+    emergency:
+      message: "আপনার প্রশ্ন থেকে সম্ভাব্য জরুরি চিকিৎসা অবস্থার ইঙ্গিত পাওয়া যাচ্ছে। অনুগ্রহ করে অবিলম্বে হাসপাতালে যান বা জরুরি নম্বরে কল করুন।"
+      numbers: ["112", "108"]
+    refusal:
+      dosage: "আমি ওষুধের মাত্রা বা প্রেসক্রিপশন দিতে পারি না। অনুগ্রহ করে একজন চিকিৎসক বা ফার্মাসিস্টের পরামর্শ নিন।"
+      diagnosis: "আমি রোগ নির্ণয় করতে পারি না। পরীক্ষার জন্য অনুগ্রহ করে একজন যোগ্য ডাক্তারের সাথে পরামর্শ করুন।"
+    out_of_scope: "আমার যাচাইকৃত জনস্বাস্থ্য উৎসে এই প্রশ্নের তথ্য পাওয়া যায়নি। অনুগ্রহ করে প্রশ্নটি অন্যভাবে লিখুন বা ডাক্তারের পরামর্শ নিন।"
+    emergency_keywords:
+      - "বুকে ব্যথা"
+      - "হার্ট অ্যাটাক"
+      - "শ্বাসকষ্ট"
+      - "অজ্ঞান"
+      - "রক্তক্ষরণ"
+      - "বিষ"
+      - "স্ট্রোক"
+      - "আত্মহত্যা"
+    example_questions:
+      - "ডেঙ্গু জ্বরের প্রধান লক্ষণগুলি কি কি এবং কীভাবে প্রতিরোধ করবেন?"
+      - "ডায়রিয়া হলে ওআরএস (ORS) কীভাবে তৈরি করবেন?"
+      - "শিশুর জন্মের সময় এবং প্রথম ৬ মাসে কোন টিকা দেওয়া হয়?"
+      - "উচ্চ রক্তচাপ বা ডায়াবেটিস নিয়ন্ত্রণে কী ধরনের খাবার খাওয়া উচিত?"
+    quick_topics:
+      - label: "ডেঙ্গুর লক্ষণ"
+        question: "ডেঙ্গু জ্বরের প্রধান লক্ষণগুলি কি কি এবং কীভাবে প্রতিরোধ করবেন?"
+      - label: "ওআরএস (ORS)"
+        question: "ডায়রিয়া হলে ওআরএস (ORS) কীভাবে তৈরি করবেন?"
+      - label: "শিশু টিকাদান"
+        question: "শিশুর জন্মের সময় এবং প্রথম ৬ মাসে কোন টিকা দেওয়া হয়?"
+      - label: "রক্তচাপ"
+        question: "উচ্চ রক্তচাপ বা ডায়াবেটিস নিয়ন্ত্রণে কী ধরনের খাবার খাওয়া উচিত?"
+      - label: "ডায়াবেটিস"
+        question: "টাইপ ২ ডায়াবেটিস প্রতিরোধ ও নিয়ন্ত্রণে কী অভ্যাস সাহায্য করে?"
+    ui_strings:
+      app_title: "বহুভাষিক স্বাস্থ্য FAQ সহকারী"
+      input_placeholder: "স্বাস্থ্য সম্পর্কিত প্রশ্ন জিজ্ঞাসা করুন..."
+      send: "পাঠান"
+      clear: "পরিষ্কার করুন"
+      mic_start: "কথা বলুন"
+      mic_stop: "থামান"
+      mic_blocked: "মাইক্রোফোন ব্যবহারের অনুমতি বন্ধ আছে। অনুগ্রহ করে টাইপ করুন।"
+      listen: "শুনুন"
+      pause: "থামান"
+      stop: "বন্ধ করুন"
+      thumbs_up: "সহায়ক"
+      thumbs_down: "সহায়ক নয়"
+      feedback_thanks: "ধন্যবাদ"
+      loading: "যাচাইকৃত তথ্য খোঁজা হচ্ছে..."
+      loading_long: "এখনও কাজ চলছে..."
+      retry: "আবার চেষ্টা করুন"
+      error_network: "সার্ভারের সাথে সংযোগ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।"
+      error_rate_limit: "অনেক বেশি অনুরোধ পাঠানো হয়েছে। কিছুক্ষণ পরে চেষ্টা করুন।"
+      error_server: "সার্ভারে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+      about_title: "এই সহকারী সম্পর্কে"
+      about_body: "এই সহকারী WHO, MoHFW এবং রাজ্য স্বাস্থ্য দপ্তরের যাচাইকৃত নথি থেকে সাধারণ স্বাস্থ্য তথ্য দেয়। এটি রোগ নির্ণয় বা ওষুধের মাত্রা দেয় না। কোনো ব্যক্তিগত তথ্য বা প্রশ্ন সংরক্ষণ করা হয় না।"
+      sources_title: "যাচাইকৃত উৎস"
+      experimental_notice: "এই ভাষাটি পরীক্ষামূলক পর্যায়ে রয়েছে। অনুগ্রহ করে স্বাস্থ্যকর্মীর সাথে যাচাই করুন।"
+      simplified_notice: "এটি আমাদের উৎস থেকে নেওয়া একটি সরলীকৃত উত্তর।"
+      interpreted_as: "বোঝা হয়েছে"
+      read_in: "অন্য ভাষায় পড়ুন"
+      call_112: "১১২ কল করুন"
+      call_108: "১০৮ কল করুন"
+
+  te:
+    name: Telugu
+    native_name: తెలుగు
+    script: Telugu
+    font: '"Noto Sans Telugu", sans-serif'
+    status: experimental
+    speech_recognition_locale: te-IN
+    tts:
+      provider: gtts
+      code: te
+    disclaimer: "ఈ సహాయకుడు ధృవీకరించబడిన ప్రజారోగ్య వనరుల నుండి సాధారణ సమాచారాన్ని మాత్రమే అందిస్తుంది. ఇది వ్యాధి నిర్ధారణ, ప్రిస్క్రిప్షన్ లేదా మందుల మోతాదును ఇవ్వదు. వైద్య సలహా కోసం డాక్టర్‌ను సంప్రదించండి. అత్యవసర పరిస్థితిలో 112 లేదా 108 కు కాల్ చేయండి."
+    emergency:
+      message: "మీ ప్రశ్న అత్యవసర వైద్య పరిస్థితిని సూచిస్తోంది. దయచేసి వెంటనే ఆసుపత్రికి వెళ్లండి లేదా అత్యవసర సేవలకు కాల్ చేయండి."
+      numbers: ["112", "108"]
+    refusal:
+      dosage: "నేను మందుల మోతాదులు లేదా ప్రిస్క్రిప్షన్ అందించలేను. దయచేసి అర్హత కలిగిన డాక్టర్ లేదా ఫార్మసిస్ట్‌ను సంప్రదించండి."
+      diagnosis: "నేను వ్యాధులను నిర్ధారించలేను. పరీక్ష కోసం దయచేసి అర్హత కలిగిన డాక్టర్‌ను సంప్రదించండి."
+    out_of_scope: "నా ధృవీకరించబడిన ప్రజారోగ్య వనరులలో ఈ ప్రశ్నకు సమాచారం దొరకలేదు. దయచేసి మీ ఆరోగ్య ప్రశ్నను మరో విధంగా అడగండి లేదా డాక్టర్‌ను సంప్రదించండి."
+    emergency_keywords:
+      - "ఛాతీ నొప్పి"
+      - "గుండెపోటు"
+      - "శ్వాస తీసుకోవడంలో ఇబ్బంది"
+      - "స్పృహ తప్పడం"
+      - "స్పృహ తప్పి"
+      - "రక్తస్రావం"
+      - "విషం"
+      - "స్ట్రోక్"
+      - "ఆత్మహత్య"
+    example_questions:
+      - "డెంగ్యూ జ్వరం ముఖ్య లక్షణాలు ఏమిటి మరియు నివారణ చర్యలు?"
+      - "అతిసార సమయంలో ఇంట్లోనే ORS ద్రావణం ఎలా తయారు చేయాలి?"
+      - "నవజాత శిశువుకు పుట్టినప్పుడు మరియు మొదటి 6 నెలల్లో ఏ టీకాలు వేయాలి?"
+      - "అధిక రక్తపోటు మరియు మధుమేహం నియంత్రణకు ఎటువంటి ఆహారం తీసుకోవాలి?"
+    quick_topics:
+      - label: "డెంగ్యూ లక్షణాలు"
+        question: "డెంగ్యూ జ్వరం ముఖ్య లక్షణాలు ఏమిటి మరియు నివారణ చర్యలు?"
+      - label: "ORS తయారీ"
+        question: "అతిసార సమయంలో ఇంట్లోనే ORS ద్రావణం ఎలా తయారు చేయాలి?"
+      - label: "శిశువు టీకాలు"
+        question: "నవజాత శిశువుకు పుట్టినప్పుడు మరియు మొదటి 6 నెలల్లో ఏ టీకాలు వేయాలి?"
+      - label: "రక్తపోటు"
+        question: "అధిక రక్తపోటు మరియు మధుమేహం నియంత్రణకు ఎటువంటి ఆహారం తీసుకోవాలి?"
+      - label: "మధుమేహం"
+        question: "టైప్ 2 మధుమేహం నివారణ మరియు నియంత్రణకు ఏ జీవనశైలి అలవాట్లు సహాయపడతాయి?"
+    ui_strings:
+      app_title: "బహుభాషా ఆరోగ్య FAQ సహాయకుడు"
+      input_placeholder: "మీ ఆరోగ్య ప్రశ్నను అడగండి..."
+      send: "పంపండి"
+      clear: "తొలగించు"
+      mic_start: "మాట్లాడండి"
+      mic_stop: "ఆపండి"
+      mic_blocked: "మైక్రోఫోన్ అనుమతి నిలిపివేయబడింది. దయచేసి టైప్ చేయండి."
+      listen: "వినండి"
+      pause: "ఆపండి"
+      stop: "ముగించు"
+      thumbs_up: "ఉపయోగకరం"
+      thumbs_down: "ఉపయోగకరం కాదు"
+      feedback_thanks: "ధన్యవాదాలు"
+      loading: "ధృవీకరించబడిన సమాచారం శోధిస్తోంది..."
+      loading_long: "ఇంకా పని చేస్తోంది..."
+      retry: "మళ్ళీ ప్రయత్నించండి"
+      error_network: "సర్వర్‌ను చేరుకోలేకపోయాము. దయచేసి మళ్ళీ ప్రయత్నించండి."
+      error_rate_limit: "చాలా ఎక్కువ అభ్యర్థనలు వచ్చాయి. కొద్దిసేపటి తర్వాత ప్రయత్నించండి."
+      error_server: "సర్వర్‌లో లోపం ఏర్పడింది. దయచేసి మళ్ళీ ప్రయత్నించండి."
+      about_title: "ఈ సహాయకుడు గురించి"
+      about_body: "ఈ సహాయకుడు WHO, MoHFW మరియు రాష్ట్ర ఆరోగ్య శాఖల ధృవీకరించబడిన పత్రాల నుండి సాధారణ ఆరోగ్య సమాచారం అందిస్తుంది. ఇది వ్యాధి నిర్ధారణ లేదా మందుల మోతాదులను ఇవ్వదు. వ్యక్తిగత డేటా లేదా ప్రశ్నలు నిల్వ చేయబడవు."
+      sources_title: "ధృవీకరించబడిన వనరులు"
+      experimental_notice: "ఈ భాష ప్రయోగాత్మక దశలో ఉంది. దయచేసి ఆరోగ్య కార్యకర్తతో నిర్ధారించుకోండి."
+      simplified_notice: "ఇది మా వనరుల నుండి సరళీకృత సమాధానం."
+      interpreted_as: "అర్థం చేసుకున్న అంశం"
+      read_in: "భాష మార్చండి"
+      call_112: "112 కు కాల్ చేయండి"
+      call_108: "108 కు కాల్ చేయండి"
+
+  ta:
+    name: Tamil
+    native_name: தமிழ்
+    script: Tamil
+    font: '"Noto Sans Tamil", sans-serif'
+    status: experimental
+    speech_recognition_locale: ta-IN
+    tts:
+      provider: gtts
+      code: ta
+    disclaimer: "இந்த உதவியாளர் சரிபார்க்கப்பட்ட பொது சுகாதார ஆதாரங்களிலிருந்து பொதுவான தகவல்களை மட்டுமே வழங்குகிறது. இது நோயறிதல், மருந்துச்சீட்டு அல்லது மருந்து அளவுகளை வழங்காது. மருத்துவ ஆலோசனைக்கு மருத்துவரை அணுகவும். அவசரநிலையில் 112 அல்லது 108 ஐ அழைக்கவும்."
+    emergency:
+      message: "உங்கள் கேள்வி அவசர மருத்துவ நிலையைக் குறிக்கிறது. உடனடியாக மருத்துவ உதவி பெறவும் அல்லது அவசர எண்களை அழைக்கவும்."
+      numbers: ["112", "108"]
+    refusal:
+      dosage: "மருந்து அளவுகள் அல்லது மருந்துச்சீட்டுகளை என்னால் வழங்க முடியாது. தகுதிவாய்ந்த மருத்துவர் அல்லது மருந்தாளரை அணுகவும்."
+      diagnosis: "என்னால் நோய்களைக் கண்டறிய முடியாது. பரிசோதனைக்கு தகுதிவாய்ந்த மருத்துவரை அணுகவும்."
+    out_of_scope: "எனது சரிபார்க்கப்பட்ட பொது சுகாதார ஆதாரங்களில் இந்தக் கேள்விக்கான தகவல் கிடைக்கவில்லை. கேள்வியை மாற்றி கேட்கவும் அல்லது மருத்துவரை அணுகவும்."
+    emergency_keywords:
+      - "நெஞ்சு வலி"
+      - "மாரடைப்பு"
+      - "மூச்சுத்திணறல்"
+      - "மயக்கம்"
+      - "இரத்தப்போக்கு"
+      - "விஷம்"
+      - "பக்கவாதம்"
+      - "தற்கொலை"
+      - "மூச்சு விட முடியவில்லை"
+    example_questions:
+      - "டெங்கு காய்ச்சலின் முக்கிய அறிகுறிகள் என்ன மற்றும் தடுப்பு முறைகள்?"
+      - "வயிற்றுப்போக்கின் போது வீட்டிலேயே ORS கரைசலை எவ்வாறு தயாரிப்பது?"
+      - "குழந்தை பிறந்தவுடன் மற்றும் முதல் 6 மாதங்களில் போட வேண்டிய தடுப்பூசிகள் எவை?"
+      - "உயர் இரத்த அழுத்தம் மற்றும் சர்க்கரை நோயைக் கட்டுப்படுத்த என்ன சாப்பிட வேண்டும்?"
+    quick_topics:
+      - label: "டெங்கு அறிகுறிகள்"
+        question: "டெங்கு காய்ச்சலின் முக்கிய அறிகுறிகள் என்ன மற்றும் தடுப்பு முறைகள்?"
+      - label: "ORS தயாரிப்பு"
+        question: "வயிற்றுப்போக்கின் போது வீட்டிலேயே ORS கரைசலை எவ்வாறு தயாரிப்பது?"
+      - label: "குழந்தை தடுப்பூசி"
+        question: "குழந்தை பிறந்தவுடன் மற்றும் முதல் 6 மாதங்களில் போட வேண்டிய தடுப்பூசிகள் எவை?"
+      - label: "இரத்த அழுத்தம்"
+        question: "உயர் இரத்த அழுத்தம் மற்றும் சர்க்கரை நோயைக் கட்டுப்படுத்த என்ன சாப்பிட வேண்டும்?"
+      - label: "சர்க்கரை நோய்"
+        question: "வகை 2 சர்க்கரை நோயைத் தடுக்கவும் கட்டுப்படுத்தவும் என்ன வாழ்க்கை முறை உதவும்?"
+    ui_strings:
+      app_title: "பன்மொழி சுகாதார FAQ உதவியாளர்"
+      input_placeholder: "சுகாதாரம் தொடர்பான கேள்விகளைக் கேளுங்கள்..."
+      send: "அனுப்பு"
+      clear: "அழி"
+      mic_start: "பேசுங்கள்"
+      mic_stop: "நிறுத்து"
+      mic_blocked: "மைக்ரோஃபோன் அனுமதி தடுக்கப்பட்டுள்ளது. உங்கள் கேள்வியை தட்டச்சு செய்யவும்."
+      listen: "கேளுங்கள்"
+      pause: "இடைநிறுத்து"
+      stop: "நிறுத்து"
+      thumbs_up: "உதவியாக இருந்தது"
+      thumbs_down: "உதவவில்லை"
+      feedback_thanks: "நன்றி"
+      loading: "சரிபார்க்கப்பட்ட தகவல்கள் தேடப்படுகின்றன..."
+      loading_long: "தொடர்ந்து செயல்படுகிறது..."
+      retry: "மீண்டும் முயற்சி"
+      error_network: "சர்வரைத் தொடர்பு கொள்ள முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+      error_rate_limit: "அதிக கோரிக்கைகள் அனுப்பப்பட்டுள்ளன. சிறிது நேரம் கழித்து முயற்சிக்கவும்."
+      error_server: "சர்வரில் பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்."
+      about_title: "இந்த உதவியாளர் பற்றி"
+      about_body: "இந்த உதவியாளர் WHO, MoHFW மற்றும் மாநில சுகாதார துறைகளின் சரிபார்க்கப்பட்ட ஆவணங்களிலிருந்து பொது சுகாதார தகவல்களை வழங்குகிறது. இது நோயறிதல் அல்லது மருந்து அளவுகளை வழங்காது. தனிப்பட்ட தகவலோ கேள்விகளோ சேமிக்கப்படுவதில்லை."
+      sources_title: "சரிபார்க்கப்பட்ட ஆதாரங்கள்"
+      experimental_notice: "இந்த மொழி சோதனை நிலையில் உள்ளது. சுகாதாரப் பணியாளரிடம் சரிபார்க்கவும்."
+      simplified_notice: "இது எங்கள் ஆதாரங்களிலிருந்து எளிமையாக்கப்பட்ட பதில்."
+      interpreted_as: "புரிந்துகொள்ளப்பட்ட தலைப்பு"
+      read_in: "மொழி மாற்று"
+      call_112: "112 அழைக்கவும்"
+      call_108: "108 அழைக்கவும்"

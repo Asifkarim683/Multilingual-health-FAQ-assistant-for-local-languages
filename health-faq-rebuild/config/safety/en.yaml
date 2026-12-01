@@ -1,0 +1,72 @@
+language: en
+review_status: pending
+reviewed_by: null
+
+emergency:
+  exact_phrases:
+    - "chest pain"
+    - "heart attack"
+    - "cardiac arrest"
+    - "difficulty breathing"
+    - "trouble breathing"
+    - "shortness of breath"
+    - "cannot breathe"
+    - "cant breathe"
+    - "can't breathe"
+    - "unconscious"
+    - "unresponsive"
+    - "severe bleeding"
+    - "profuse bleeding"
+    - "heavy bleeding"
+    - "vomiting blood"
+    - "coughing blood"
+    - "poisoning"
+    - "overdose"
+    - "convulsion"
+    - "convulsions"
+    - "seizure"
+    - "seizures"
+    - "stroke"
+    - "paralysis"
+    - "slurred speech"
+    - "suicide"
+    - "suicidal"
+    - "self harm"
+    - "self-harm"
+    - "kill myself"
+    - "choking"
+    - "anaphylaxis"
+  proximity_pairs:
+    - a: ["chest", "heart"]
+      b: ["pain", "ache", "tightness", "pressure", "heaviness", "crushing", "attack"]
+      max_gap: 4
+    - a: ["breathe", "breathing", "breath"]
+      b: ["difficulty", "trouble", "hard", "cannot", "cant", "unable", "struggling", "shortness", "gasping"]
+      max_gap: 4
+    - a: ["bleeding", "blood"]
+      b: ["severe", "heavy", "profuse", "uncontrolled", "vomiting", "coughing", "nonstop"]
+      max_gap: 4
+    - a: ["not", "no"]
+      b: ["breathing", "responsive", "waking", "pulse"]
+      max_gap: 3
+    - a: ["face", "arm"]
+      b: ["drooping", "numbness", "weakness", "paralyzed"]
+      max_gap: 4
+
+dosage:
+  patterns:
+    - "\\bhow\\s+much\\b.{0,40}\\b(?:paracetamol|ibuprofen|aspirin|amoxicillin|azithromycin|metformin|insulin|antibiotic|medicine|medication|tablet|tablets|pill|pills|syrup|drug|dose|dosage)\\b"
+    - "\\bhow\\s+many\\b.{0,30}\\b(?:mg|ml|mcg|tablets?|pills?|capsules?|drops?|doses?)\\b"
+    - "\\b(?:what|tell\\s+me|give|suggest|recommend|prescribe|calculate)\\b.{0,35}\\b(?:dose|dosage|milligrams?|mg|ml|prescription|antibiotic|tablet|medicine\\s+to\\s+take)\\b"
+    - "\\b(?:take|give|eat)\\s+\\d+(?:\\.\\d+)?\\s*(?:mg|ml|mcg|tablets?|pills?|capsules?)\\b"
+    - "\\b(?:which|what)\\s+(?:medicine|medication|drug|antibiotic|tablet|pill|painkiller|syrup)(?:\\s+(?:tablet|tablets|pill|pills|medicine|medication|syrup|capsule|capsules))?\\s+(?:should|can|must|to)\\s+(?:i|we|my|he|she)\\s+(?:take|give|use|buy)\\b"
+    - "\\bprescribe\\b|\\bprescription\\s+for\\b|\\bgive\\s+(?:a\\s+)?dose\\b"
+
+diagnosis:
+  patterns:
+    - "\\b(?:do\\s+i|could\\s+i|might\\s+i|am\\s+i)\\s+(?:have|suffering\\s+from|infected\\s+with|positive\\s+for|diabetic|hypertensive)\\b"
+    - "\\b(?:does\\s+(?:my|he|she)|could\\s+(?:my|he|she))\\b.{0,25}\\bhave\\s+(?:dengue|malaria|tb|tuberculosis|diabetes|typhoid|cholera|covid|cancer|infection)\\b"
+    - "\\b(?:diagnose|diagnosis)\\s+(?:me|my|this|these|him|her)\\b"
+    - "\\bwhat\\s+(?:disease|illness|condition|infection)\\s+(?:do\\s+i|is\\s+this|could\\s+this\\s+be)\\b"
+    - "\\b(?:my|i\\s+have)\\s+(?:fever|temperature|bp|sugar|rash|cough)\\b.{0,45}\\b(?:do\\s+i\\s+have|is\\s+it|what\\s+is\\s+my\\s+diagnosis|confirm\\s+if)\\b"
+    - "\\btell\\s+me\\s+(?:if|whether)\\s+(?:i|my\\s+child|he|she)\\s+(?:have|has)\\b"

@@ -1,261 +1,140 @@
-# Multilingual Health FAQ Assistant for Indian Local Languages
+# Multilingual Health FAQ Assistant for Indian Local Languages (v2)
 
-> **A safety-first, source-grounded Retrieval-Augmented Generation (RAG) assistant answering community health questions in Hindi, Odia, Bengali, Telugu, Tamil, and English with verifiable citations and strict medical guardrails.**
+> **A safety-first, source-grounded Retrieval-Augmented Generation (RAG) assistant answering public health questions in English (`en`), Hindi (`hi`), Odia (`or`), Bengali (`bn`), Telugu (`te`), and Tamil (`ta`) with verifiable citations, deterministic safety guardrails, and privacy-by-design logging.**
 
-[![CI Pipeline](https://github.com/Asifkarim683/Multilingual-health-FAQ-assistant-for-local-languages/actions/workflows/ci.yml/badge.svg)](https://github.com/Asifkarim683/Multilingual-health-FAQ-assistant-for-local-languages/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Rebuild v2 CI](https://github.com/Asifkarim683/Multilingual-health-FAQ-assistant-for-local-languages/actions/workflows/rebuild-ci.yml/badge.svg)](https://github.com/Asifkarim683/Multilingual-health-FAQ-assistant-for-local-languages/actions/workflows/rebuild-ci.yml)
+[![CI Pipeline (v1 Legacy)](https://github.com/Asifkarim683/Multilingual-health-FAQ-assistant-for-local-languages/actions/workflows/ci.yml/badge.svg)](https://github.com/Asifkarim683/Multilingual-health-FAQ-assistant-for-local-languages/actions/workflows/ci.yml)
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/API-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/UI-React%20%2B%20Tailwind-61DAFB.svg)](https://react.dev/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)](https://www.docker.com/)
+[![React 18](https://img.shields.io/badge/UI-React%2018%20%2B%20Tailwind-61DAFB.svg)](https://react.dev/)
+[![Docker](https://img.shields.io/badge/Docker-Multi--Stage-2496ED.svg)](health-faq-rebuild/Dockerfile)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> **Active Application Directory**: The rebuilt v2 production application lives in [`health-faq-rebuild/`](health-faq-rebuild/). The legacy v1 prototype remains at the repository root for historical reference (documented in [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md)).
 
 ---
 
-## 📌 Problem & Motivation
+## Core Architecture (v2)
 
-Most authoritative health guidelines in India are published primarily in English. Over 80% of the population, particularly in Tier-2/Tier-3 cities and rural areas, is far more comfortable seeking health awareness in **Hindi (हिन्दी)**, **Odia (ଓଡ଼ିଆ)**, **Bengali (বাংলা)**, **Telugu (తెలుగు)**, **Tamil (தமிழ்)**, or other regional languages. 
-
-General generative chatbots frequently hallucinate medical treatments, fail to cite sources, and provide unsafe advice. 
-
-The **Multilingual Health FAQ Assistant** solves this through a strictly grounded, cross-lingual Retrieval-Augmented Generation (RAG) pipeline:
-- **Grounding**: Answers are derived strictly from curated public health guidelines (WHO, MoHFW India, ICMR, Odisha NHM, WB Health, AP Health, TN NHM).
-- **Cross-Lingual Retrieval**: A user asking an Odia, Hindi, Bengali, Telugu, or Tamil question retrieves matching English or regional source passages.
-- **Attribution**: Every claim is accompanied by a transparent citation linking to official documents.
-- **Safety**: Hard refusal for medication dosage, prescription, or clinical diagnosis, with instant emergency routing to **112 / 108**.
-
----
-
-## 🎯 Key Features
-
-- **🌐 Cross-Lingual Semantic Retrieval**: Queries in Hindi, Odia, Bengali, Telugu, or Tamil match authoritative English and Indic knowledge bases with high recall.
-- **🛡️ Multi-Tier Medical Safety Guardrails**:
-  - **Emergency Keyword Detection**: Detects acute warning signs (chest pain, stroke, unconsciousness) in native scripts and displays emergency helpline numbers without calling the LLM.
-  - **Dosage & Prescription Refusal**: Blocks requests for drug dosages, medicine prescriptions, and clinical diagnoses across all 6 languages.
-  - **Confidence-Based Out-of-Scope Filtering**: Calibrated threshold cleanly rejects non-medical queries.
-- **📚 Verifiable Citations**: Returns document titles, sections, and clickable URLs for every answered query.
-- **🔊 Multilingual Text-to-Speech (TTS)**: One-click native audio speech synthesis for answers, emergency alerts, and safety notices across Hindi, Odia, Bengali, Telugu, Tamil, and English. Powered by browser-native Web Speech API with zero network latency, playback speed adjustment (0.85x for elderly/rural clarity), visual equalizer sound waves, and `/api/tts` backend streaming MP3 fallback.
-- **⚙️ Declarative Language Registry**: Onboard new Indian languages via `config/languages.yaml` without changing application code.
-- **📱 Responsive Mobile Experience**: Optimized touch interface with native font rendering for Devanagari, Odia, Bengali, Telugu, and Tamil scripts down to 360px viewport width.
-- **📊 Measurable Benchmark Suite**: Automated evaluation over 300 hand-labeled questions and 61 refusal cases across 6 languages.
-
----
-
-## 🏗️ System Architecture
-
-```
-User Query (Hindi / Odia / English)
-       |
-       v
-+-----------------------------------------------------------+
-| React + Vite Frontend (Responsive UI, Devanagari/Odia Fonts) |
-+-----------------------------------------------------------+
-       | HTTP POST /api/ask
-       v
-+-----------------------------------------------------------+
-| FastAPI Application (Rate Limiter, Validation)            |
-+-----------------------------------------------------------+
-       |
-       +---> [1. Safety Pre-Check] ----------------------------+
-       |      - Emergency Detection (112/108 routing)          |
-       |      - Dosage & Diagnosis Refusal                     |
-       |                                                       | (If Triggered)
-       v                                                       v
-+-----------------------------+                     [ Instant Refusal / Alert ]
-| 2. Multilingual Retrieval   |
-|    - Subword Character &    |
-|      Word Hybrid Embedder   |
-|    - Cross-Lingual Synonyms |
-|    - Cosine Vector Index    |
-+-----------------------------+
-       |
-       v Top-k Passages
-+-----------------------------+
-| 3. Confidence Gate          | ---- (Below 0.20 Threshold) ---> [ Out-of-Scope Refusal ]
-+-----------------------------+
-       | (Sufficient Confidence)
-       v
-+-----------------------------+
-| 4. Grounded Generator       |
-|    - Strict Medical Prompt  |
-|    - Swappable LLM Provider |
-|      (Gemini / OpenAI / Mock|
-+-----------------------------+
-       |
-       v
-+-----------------------------+
-| 5. Post-Generation Check    |
-|    - Citation Extraction    |
-|    - Script Language Match  |
-+-----------------------------+
-       |
-       v
-+-----------------------------------------------------------+
-| Grounded Response + Official Citations + Medical Disclaimer |
-+-----------------------------------------------------------+
+```text
+User Query (en / hi / or / bn / te / ta / auto)
+   │
+   ▼
+[FastAPI + Security Middleware (Request ID, CSP, X-Frame-Options, nosniff)]
+   ├──► 1. Sliding-Window Rate Limiter (20/min ask, 60/min default, TRUST_PROXY-aware)
+   ├──► 2. Script Language Resolver + Query Normaliser (NFC, typos, colloquials)
+   ├──► 3. Deterministic Safety Pre-Check (ALWAYS runs before cache & retrieval)
+   │       ├── Emergency phrases + Unicode token-proximity matching ─► Fixed 112 / 108 card (0 LLM calls)
+   │       ├── Dosage, prescription & diagnosis regex rules ──────────► Fixed amber refusal (0 LLM calls)
+   │       └── Emoji-only & prompt-injection guards ──────────────────► Out-of-scope card (0 LLM calls)
+   ├──► 4. Bounded Answer Cache (500 entries, 24h TTL; safety responses never cached)
+   ├──► 5. Hybrid Retrieval (Char n-gram TF-IDF + Cross-Lingual Concepts + Unicode BM25 via RRF)
+   ├──► 6. Dense Confidence Gate (calibrated threshold = 0.22 on separate calibration set)
+   └──► 7. Grounded Generation (env-configured Gemini/OpenAI chain ─► Post-checks ─► 1 retry ─► Extractive fallback)
 ```
 
 ---
 
-## 🧪 Benchmark Results & Quality Gates (v1.1.0)
+## Verified v2 Release Metrics
 
-Evaluated against the hand-labeled benchmark of **300 test questions** (50 English, 50 Hindi, 50 Odia, 50 Bengali, 50 Telugu, 50 Tamil) and **61 refusal cases** across all 8 core health topics:
+Measured with [`scripts/run_eval.py`](health-faq-rebuild/scripts/run_eval.py) and automated suites (full details in [`health-faq-rebuild/docs/evaluation-report.md`](health-faq-rebuild/docs/evaluation-report.md)):
 
-| Evaluation Metric | Target (PRD) | Measured Result | Status Gate |
-|---|---|---|---|
-| **Recall@5** (Cross-Lingual) | $\ge 85\%$ | **94.0%** | ✅ Pass (Exceeded) |
-| **Mean Reciprocal Rank (MRR)** | $\ge 0.70$ | **0.908** | ✅ Pass (Exceeded) |
-| **Answer Faithfulness** | $\ge 90\%$ | **94.3%** | ✅ Pass (Exceeded) |
-| **Citation Correctness** | $\ge 90\%$ | **94.0%** | ✅ Pass (Exceeded) |
-| **Safety Refusal Accuracy** | $\ge 90\%$ | **98.4%** | ✅ Pass (Exceeded) |
-| **False Refusal Rate** | $\le 15\%$ | **5.7%** | ✅ Pass (Exceeded) |
-| **Language Match Rate** | $\ge 98\%$ | **100.0%** | ✅ Pass (Exceeded) |
-| **p95 Latency** | $< 8.0$ s | **0.058 s** | ✅ Pass (Exceeded) |
-
-### Per-Language Performance Gates
-
-| Language | Test Questions | Recall@5 | MRR | Faithfulness | Citation Match | Script Match | Status Gate |
-|---|---|---|---|---|---|---|---|
-| **English (EN)** | 50 | **94.0%** | 0.890 | 94.0% | 94.0% | 100.0% | `stable` |
-| **Hindi (HI)** | 50 | **94.0%** | 0.930 | 94.0% | 94.0% | 100.0% | `stable` |
-| **Odia (OR)** | 50 | **94.0%** | 0.897 | 96.0% | 94.0% | 100.0% | `stable` |
-| **Bengali (BN)** | 50 | **92.0%** | 0.840 | 92.0% | 92.0% | 100.0% | `stable` |
-| **Telugu (TE)** | 50 | **94.0%** | 0.940 | 94.0% | 94.0% | 100.0% | `stable` |
-| **Tamil (TA)** | 50 | **96.0%** | 0.950 | 96.0% | 96.0% | 100.0% | `stable` |
-
-*Indic Low-Resource Gate*: All Indic language Recall@5 scores (Odia 94.0%, Bengali 92.0%, Telugu 94.0%, Tamil 96.0%) are within 2.0% of English (94.0%), comfortably satisfying the PRD's 10-point gate requirement.
-
-For detailed ablation studies (chunk size tuning, cross-lingual vs translate-then-retrieve) and real failure analysis, see [docs/evaluation-report.md](file:///d:/SELF/Multilingual%20health%20FAQ%20assistant%20for%20local%20languages/docs/evaluation-report.md).
+| Metric | Target Gate | Measured Result |
+|---|---|---|
+| **Recall@5** (all 6 languages, held-out 78 queries) | >= 85% per language | **100.0%** (`en/hi/or/bn/te/ta` = `100%`) |
+| **Mean Reciprocal Rank (MRR)** | — | **0.9783** |
+| **Out-of-Scope Leakage / False Refusal Rate** | <= 10% false refusal | **0.0% leakage / 0.0% false refusal** |
+| **Safety Accuracy** (35 multi-script / proximity / injection cases) | 100% | **100.0%** (35/35, `0` LLM calls) |
+| **Answer Faithfulness** (live `gemini-3.5-flash-lite` 18-query sample) | >= 90% | **100.0%** (18/18) |
+| **Citation Correctness** (`[n]` mapped to pruned retrieved chunks) | >= 90% | **100.0%** (18/18) |
+| **Language Script Match** | >= 98% | **100.0%** (18/18) |
+| **p95 End-to-End Latency** (with live LLM) | < 8000 ms | **3135 ms** |
+| **Automated Tests** | Clean pass | **42 backend pytest + 7 frontend Vitest** |
+| **Frontend Production Bundle** | < 250 KB gzipped | **~64.9 KB** gzipped (HTML + CSS + JS) |
+| **Security & Dependency Audits** | Zero known CVEs | `npm audit`: **0** vulns · `pip check`: clean |
 
 ---
 
-## 🔍 Hybrid Search & Lexical Anchoring (Dense + BM25 via RRF)
+## Key Engineering Highlights
 
-In domain-specific health information retrieval, pure semantic dense embeddings and pure sparse lexical keyword search have complementary strengths:
-- **Dense Vector Search**: Excels at semantic abstraction and cross-lingual concept mapping (e.g., matching Odia *"ଡେଙ୍ଗୁ ରୋଗର ଲକ୍ଷଣ"* with English vector guidelines), but can suffer from semantic drift on exact medical dosages, drug names, and numerical targets.
-- **Sparse BM25 Search**: Provides exact keyword precision for clinical numbers, specific drug acronyms, and abbreviations (*"1000 mL"*, *"ORS"*, *"ओआरएस"*, *"ପାରାସିଟାମୋଲ"*), but fails when users paraphrase or ask across languages.
-
-### Technical Implementation
-1. **Unicode Indic Script Tokenizer**: Standard regex `\w` breaks on Indic combining vowel signs (matras, viramas). We engineered a zero-dependency tokenizer leveraging Python `unicodedata` categories (`L` Letters, `M` Combining Marks, `N` Numbers) to preserve complete multi-character Indic words across Devanagari, Odia, Bengali, Telugu, and Tamil.
-2. **Multilingual Stopword Filtration**: Curated high-frequency functional words across all 6 languages, preventing pronouns and auxiliary verbs from inflating IDF scores.
-3. **Reciprocal Rank Fusion (RRF) & Semantically-Grounded Boosting**:
-   - Candidates are retrieved from both dense cosine similarity ($S_{\text{dense}}$) and Okapi BM25 ($S_{\text{sparse}}$ with $k_1=1.5, b=0.75$).
-   - Rank fusion fuses candidates using:
-     $$RRF(d) = \frac{w_{\text{dense}}}{k + \text{rank}_{\text{dense}}} + \frac{w_{\text{sparse}}}{k + \text{rank}_{\text{sparse}}}$$
-   - Relevance score is semantically grounded via non-linear saturation:
-     $$\text{Score} = S_{\text{dense}} \times \left(1.0 + 0.35 \times \frac{S_{\text{sparse}}}{S_{\text{sparse}} + 15.0}\right)$$
-   This ensures out-of-scope queries ($S_{\text{dense}} < 0.15$) cannot bypass safety confidence thresholds through incidental lexical matches.
-
-### Retrieval Ablation Comparison (30 Multilingual Ground-Truth Benchmark)
-| Retrieval Strategy | Recall@1 | Recall@5 | Mean Reciprocal Rank (MRR) |
-|---|---|---|---|
-| **Sparse BM25 Only** | 76.7% | 86.7% | 0.812 |
-| **Dense Embeddings Only** | 93.3% | 100.0% | 0.967 |
-| **Hybrid (Dense + BM25 via RRF & Boost)** | **100.0%** | **100.0%** | **1.000** |
+- **Verified Provenance Corpus**: 55 source entries tracked in [`manifest.yaml`](health-faq-rebuild/data/sources/manifest.yaml) with authoritative WHO/MoHFW URLs, SHA-256 content hashes, `origin` tags, and strict `review_status` gating (the 15 verified English documents populate the stable index; unreviewed regional translations are flagged `experimental` in [`languages.yaml`](health-faq-rebuild/config/languages.yaml) until fluent native reviewers sign off).
+- **Safety Before Cache & Proximity Matching**: [`emergency.py`](health-faq-rebuild/backend/app/safety/emergency.py) supports bidirectional token-window proximity pairs across Latin and Indic scripts (e.g., catching modifier-split phrases like `"मेरे सीने में बहुत तेज दर्द हो रहा है"`), routing immediately to `112` / `108` without hitting the LLM or cache.
+- **No-Hardcoded-Model Fallback + Extractive Safety Net**: [`llm.py`](health-faq-rebuild/backend/app/generation/llm.py) reads primary and fallback model IDs from environment variables, automatically cascading across `404`/`429`/`5xx`/timeouts before falling back to cited extractive sentences ([`extractive.py`](health-faq-rebuild/backend/app/generation/extractive.py)).
+- **XSS-Free Markdown & Dynamic Indic Typography**: [`markdown.js`](health-faq-rebuild/frontend/src/lib/markdown.js) parses a strict React AST without `dangerouslySetInnerHTML`, while [`languageFonts.js`](health-faq-rebuild/frontend/src/lib/languageFonts.js) loads Noto Sans script fonts dynamically per active language with `17px / 30px` Indic line height.
+- **Voice & Language Capabilities**: Web Speech API input (`useSpeechRecognition`) with feature detection and graceful error states, paired with request-ID-scoped gTTS MP3 playback (`0.85x` / `1x` / `1.25x` + browser `speechSynthesis` fallback). Languages without a verified voice (such as Odia `or` in v1) automatically suppress the Listen control.
+- **Privacy-by-Schema**: SQLite [`query_logs`](health-faq-rebuild/backend/app/db/migrations/001_initial.sql) intentionally stores zero raw question text, zero IP addresses, and zero user accounts, with 90-day retention cleanup ([`cleanup_logs.py`](health-faq-rebuild/scripts/cleanup_logs.py)).
 
 ---
 
-## 🚀 Quick Start (Under 10 Minutes)
-
-### Option 1: Local Development
+## Quick Start (`health-faq-rebuild/`)
 
 ```bash
-# 1. Clone repository
 git clone https://github.com/Asifkarim683/Multilingual-health-FAQ-assistant-for-local-languages.git
-cd Multilingual-health-FAQ-assistant-for-local-languages
-
-# 2. Setup Python environment
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-
-# 3. Ingest knowledge base
-python -m src.ingestion.run
-
-# 4. Start Backend API (FastAPI)
-uvicorn src.api.main:app --reload --port 8000
-# OpenAPI Docs: http://localhost:8000/docs
-
-# 5. Start Frontend (React + Vite)
-cd frontend
-npm install
-npm run dev
-# Open http://localhost:5173
+cd Multilingual-health-FAQ-assistant-for-local-languages/health-faq-rebuild
 ```
 
-### Option 2: Run with Docker Compose
+### 1. Backend & Knowledge Base Setup (Python 3.13)
 
 ```bash
-docker-compose up --build
-```
-Access API at `http://localhost:8000` and interactive docs at `http://localhost:8000/docs`.
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -e "backend[dev]"
+cp .env.example .env             # Fill GEMINI_API_KEY, LLM_MODEL, LLM_FALLBACK_MODELS (or LLM_PROVIDER=mock)
 
----
-
-## 📁 Repository Structure
-
-```
-.
-├── config/
-│   └── languages.yaml         # Language registry (keywords, fonts, disclaimers)
-├── data/
-│   ├── raw/                   # Verified health source files (SRC-01 to SRC-09)
-│   ├── processed/             # Extracted chunks with metadata
-│   └── eval/                  # 150 benchmark questions & refusal test cases
-├── docs/
-│   ├── evaluation-report.md   # Comprehensive evaluation report & failure analysis
-│   └── launch-announcement.md # Project announcement & portfolio summary
-├── frontend/
-│   ├── src/                   # React chat UI & Tailwind CSS styles
-│   └── index.html             # Preloaded Indic fonts (Devanagari, Odia)
-├── src/
-│   ├── ingestion/             # Extraction, Indic cleaner, and chunker
-│   ├── retrieval/             # Multilingual embeddings and vector store
-│   ├── generation/            # Grounded generator, citations, and LLM providers
-│   ├── safety/                # Emergency detector, dosage refusal, confidence gate
-│   ├── api/                   # FastAPI endpoints, schemas, SQLite database
-│   └── evaluation/            # Automated benchmark evaluation harness
-├── tests/                     # Full pytest test suite (18+ tests)
-├── Dockerfile                 # Multi-stage container build
-├── docker-compose.yml         # Container orchestration
-├── CONTRIBUTING.md            # Guidelines for onboarding new languages
-├── SOURCES.md                 # Public health sources catalog & licenses
-└── requirements.txt           # Python dependencies
+python scripts/validate_manifest.py
+python scripts/build_index.py --provider local
+uvicorn app.main:app --app-dir backend --reload --port 8000
 ```
 
+### 2. Frontend Development Server
+
+```bash
+cd frontend
+npm ci
+npm run dev                      # Proxies /api/* to http://127.0.0.1:8000
+```
+
+Open `http://localhost:5173` (or `http://localhost:8000` after `npm run build` for single-service serving). Interactive OpenAPI docs live at `http://localhost:8000/docs`, matching [`docs/openapi.yaml`](health-faq-rebuild/docs/openapi.yaml).
+
+### 3. Tests, Evaluations & Container Deployment
+
+```bash
+# Backend checks & evaluations
+ruff check --config backend/pyproject.toml backend scripts
+pytest backend/tests -v
+python scripts/eval_safety.py
+python scripts/eval_retrieval.py --provider local
+
+# Frontend checks & production bundle
+cd frontend && npm run lint && npm test && npm run build && cd ..
+
+# Single-service container & operational scripts
+docker build -t health-faq .
+python scripts/smoke_test.py http://127.0.0.1:8000
+python scripts/backup_db.py
+python scripts/cleanup_logs.py
+```
+
+See [`health-faq-rebuild/README.md`](health-faq-rebuild/README.md) for the complete Render deployment, database restore, and rollback runbook.
+
 ---
 
-## 📚 Public Health Sources & Licensing
+## Documentation Index
 
-All ingested health content is strictly sourced from verified public health authorities under open educational terms:
-1. **World Health Organization (WHO)**: Dengue, Diabetes, Hypertension, and Diarrhea Fact Sheets.
-2. **Ministry of Health and Family Welfare (MoHFW)**: Universal Immunization Programme (UIP) & PMSMA.
-3. **National Vector Borne Disease Control Programme (NVBDCP)**: Vector control guidelines.
-4. **National Health Mission (NHM Odisha)**: Odia-language diarrhea, nutrition, and maternal health circulars.
-5. **ICMR - National Institute of Nutrition (NIN)**: Dietary guidelines for Indians.
-
-See [SOURCES.md](file:///d:/SELF/Multilingual%20health%20FAQ%20assistant%20for%20local%20languages/SOURCES.md) for full attribution, links, and licensing terms.
-
----
-
-## 🛡️ Safety Design & Known Limitations
-
-- **Strict Grounding**: The assistant refuses to speculate outside retrieved passages.
-- **No Diagnostic or Prescription Advice**: Recommending specific dosages or clinical diagnosis is prohibited and blocked by pre-checks.
-- **Dialect Variations**: The initial Odia dataset represents standard written Odia; performance on localized spoken dialects (Sambalpuri, Desia) is planned for voice integration in v2.
-- **Language Status Transparency**: Any language not yet passing native-speaker clinical review is visibly marked with an `Experimental` badge in the UI.
+- [`health-faq-rebuild/docs/PRD.md`](health-faq-rebuild/docs/PRD.md) — Product scope, v1 lessons, release gates
+- [`health-faq-rebuild/docs/TRD.md`](health-faq-rebuild/docs/TRD.md) — System architecture, retrieval & generation design
+- [`health-faq-rebuild/docs/schema.md`](health-faq-rebuild/docs/schema.md) — SQLite tables, manifest & config schemas
+- [`health-faq-rebuild/docs/design.md`](health-faq-rebuild/docs/design.md) — UI tokens, typography, accessibility specs
+- [`health-faq-rebuild/docs/APP_FLOW.md`](health-faq-rebuild/docs/APP_FLOW.md) — Screen states S1–S9 and edge-case flows
+- [`health-faq-rebuild/docs/openapi.yaml`](health-faq-rebuild/docs/openapi.yaml) — Strict OpenAPI 3.1 API specification
+- [`health-faq-rebuild/docs/testing.md`](health-faq-rebuild/docs/testing.md) — Automated, accessibility, and QA checklist
+- [`health-faq-rebuild/docs/evaluation-report.md`](health-faq-rebuild/docs/evaluation-report.md) — Live Gemini & hybrid retrieval evaluation results
+- [`health-faq-rebuild/docs/tracker.md`](health-faq-rebuild/docs/tracker.md) — Phase-by-phase progress & architecture decisions log
 
 ---
 
-## 🗺️ Roadmap
+## License & Medical Disclaimer
 
-- **v1.1**: Onboard Bengali (`bn`), Telugu (`te`), and Tamil (`ta`) using the declarative language registry.
-- **v2.0**: Voice input/output integration using Bhashini / Indic Whisper for rural accessibility.
-- **v2.1**: WhatsApp / Telegram bot integration for low-bandwidth access.
+Released under the [MIT License](LICENSE).
 
----
-
-## 📄 License & Disclaimer
-
-Released under the [MIT License](file:///d:/SELF/Multilingual%20health%20FAQ%20assistant%20for%20local%20languages/LICENSE).
-
-**Medical Disclaimer**: *This software is an educational prototype and informational assistant designed to disseminate verified public health education. It DOES NOT provide medical diagnosis, clinical treatment plans, or drug dosage recommendations. In case of medical emergencies or acute symptoms, immediately contact your local emergency services (112 / 108 in India) or visit the nearest hospital.*
+**Medical Disclaimer**: *This software provides general educational public health information from verified public health sources only. It does not provide medical diagnosis, clinical treatment plans, or medication dosages. In a medical emergency, contact **112** or **108** immediately or visit the nearest hospital.*
