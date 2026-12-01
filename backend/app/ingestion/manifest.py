@@ -84,8 +84,9 @@ class ManifestEntry(BaseModel):
 
 
 def compute_file_sha256(file_path: Path) -> str:
-    """Return 'sha256:<hexdigest>' computed from UTF-8 file bytes."""
-    digest = hashlib.sha256(file_path.read_bytes()).hexdigest()
+    """Return 'sha256:<hexdigest>' computed from LF-normalised UTF-8 bytes."""
+    normalized_bytes = file_path.read_bytes().replace(b"\r\n", b"\n")
+    digest = hashlib.sha256(normalized_bytes).hexdigest()
     return f"sha256:{digest}"
 
 

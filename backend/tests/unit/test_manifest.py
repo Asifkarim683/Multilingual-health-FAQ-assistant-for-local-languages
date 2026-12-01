@@ -98,6 +98,13 @@ def test_validate_manifest_detects_missing_file_and_hash_mismatch(tmp_path: Path
     assert len(errors) == 1
     assert "missing text file" in errors[0]
 
+    # Line-ending invariance: CRLF vs LF produces the exact same SHA-256 hash.
+    lf_path = sources_dir / "en" / "lf_sample.txt"
+    crlf_path = sources_dir / "en" / "crlf_sample.txt"
+    lf_path.write_bytes(b"line one\nline two\n")
+    crlf_path.write_bytes(b"line one\r\nline two\r\n")
+    assert compute_file_sha256(lf_path) == compute_file_sha256(crlf_path)
+
 
 def test_stable_index_eligibility_rule(tmp_path: Path) -> None:
     orig_pending = ManifestEntry.model_validate(

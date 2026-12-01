@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.npy binary
+*.pkl binary
+*.db binary
+*.sqlite binary
+*.png binary
+*.jpg binary
