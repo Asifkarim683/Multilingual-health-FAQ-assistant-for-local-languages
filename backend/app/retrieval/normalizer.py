@@ -70,6 +70,14 @@ MEDICAL_VOCABULARY: frozenset[str] = frozenset(
         "choking",
         "suicide",
         "paralysis",
+        "asthma",
+        "rabies",
+        "snakebite",
+        "hepatitis",
+        "jaundice",
+        "heatstroke",
+        "heatwave",
+        "depression",
     }
 )
 
@@ -126,6 +134,18 @@ SHORT_TOPIC_EXPANSIONS: dict[str, str] = {
     "pregnancy": "maternal health antenatal care nutrition and danger signs",
     "anemia": "anaemia iron deficiency nutrition and supplementation guidance",
     "anaemia": "anaemia iron deficiency nutrition and supplementation guidance",
+    "tb": "tuberculosis symptoms cough transmission prevention and treatment",
+    "tuberculosis": "tuberculosis symptoms cough transmission prevention and treatment",
+    "asthma": "asthma breathing triggers symptoms and inhaler control",
+    "rabies": "rabies dog bite wound washing and vaccination prevention",
+    "dog bite": "rabies dog bite wound washing with soap and water and vaccination",
+    "snakebite": "snakebite envenoming first aid hospital care and prevention",
+    "typhoid": "typhoid fever salmonella contaminated water symptoms and prevention",
+    "hepatitis": "hepatitis a jaundice liver infection safe water and hygiene",
+    "jaundice": "hepatitis jaundice liver symptoms safe drinking water and hygiene",
+    "heatstroke": "heat stress heatstroke symptoms cooling and hydration prevention",
+    "heatwave": "heat and health heatwave warning signs cooling and hydration",
+    "depression": "depressive disorder symptoms mental health care and support",
 }
 
 COLLOQUIAL_EXPANSIONS: list[tuple[re.Pattern[str], str]] = [
@@ -148,6 +168,11 @@ COLLOQUIAL_EXPANSIONS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bteeka\b", re.IGNORECASE), "vaccine immunisation"),
     (re.compile(r"\bkhoon\s+ki\s+kami\b", re.IGNORECASE), "anaemia iron deficiency"),
     (re.compile(r"\bgarbhavastha\b", re.IGNORECASE), "pregnancy maternal antenatal care"),
+    (re.compile(r"\bkshaya\b", re.IGNORECASE), "tuberculosis tb cough"),
+    (re.compile(r"\bdama\b", re.IGNORECASE), "asthma wheezing breathing"),
+    (re.compile(r"\bpiliya\b", re.IGNORECASE), "hepatitis jaundice liver"),
+    (re.compile(r"\bsaamp\b", re.IGNORECASE), "snakebite snake envenoming"),
+    (re.compile(r"\bloo\b", re.IGNORECASE), "heatstroke heat stress dehydration"),
 ]
 
 

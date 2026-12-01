@@ -33,6 +33,10 @@ def test_normalizer_typos_colloquials_and_nfc() -> None:
     indic_res = normalize_query(indic_nfd)
     assert unicodedata.is_normalized("NFC", indic_res.original)
 
+    assert "tuberculosis" in normalize_query("tb").normalized
+    assert "jaundice" in normalize_query("piliya symptoms").normalized
+    assert "snakebite" in normalize_query("saamp bite").normalized
+
 
 def test_bm25_multilingual_tokenization_and_scoring() -> None:
     tokens_hi = tokenize_multilingual("डेंगू बुखार के मुख्य लक्षण क्या हैं?")

@@ -713,3 +713,107 @@
   review_status: pending
   reviewed_by: null
   reviewed_at: null
+- source_id: who-tuberculosis-en-001
+  title: Tuberculosis
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/tuberculosis
+  language: en
+  topic: tb_respiratory
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:c791c78032b02d1c0ec6ae25d9e125bf5b77a5612ead5ece75870630592388ef
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-asthma-en-001
+  title: Asthma
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/asthma
+  language: en
+  topic: tb_respiratory
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:aaf8c140d4cea2d8a04dcd48e7c3e4f095c4f85e675065ee83c3c00a076c7d62
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-rabies-en-001
+  title: Rabies
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/rabies
+  language: en
+  topic: bites_first_aid
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:40874cf60f1f1ca5b99ee240e97f420c83a242467c2acb4af61747845861e2be
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-snakebite-en-001
+  title: Snakebite envenoming
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming
+  language: en
+  topic: bites_first_aid
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:32198173a53ff1c4ff2558bf5778d0ea0219b4a630b704a8460c2888aef3568e
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-typhoid-en-001
+  title: Typhoid
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/typhoid
+  language: en
+  topic: water_hepatitis
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:706b5269c4626e74882769c421e00db9f0e66b3d2a262887f69b5d97cc6b38f1
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-hepatitis-a-en-001
+  title: Hepatitis A
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/hepatitis-a
+  language: en
+  topic: water_hepatitis
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:8ca7ca4882abdf26df7f541737e2fa4089f627ea4c5e83ef79ae159d47620756
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-heat-en-001
+  title: Heat and health
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health
+  language: en
+  topic: heat_illness
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:6cfb4f96e40780f3d9c472ed21023dcd9909320edfb41e9f4c39e749c72fdfe8
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null
+- source_id: who-depression-en-001
+  title: Depressive disorder (depression)
+  authority: WHO
+  url: https://www.who.int/news-room/fact-sheets/detail/depression
+  language: en
+  topic: mental_health
+  retrieved_at: '2026-12-01'
+  content_hash: sha256:2e7d15fd13e54f794fb6de957fb7c1b4e6f49bb8d34de3d14f677abf72b71217
+  license_note: WHO fact sheet, educational public health guidance with attribution
+  origin: original
+  review_status: pending
+  reviewed_by: null
+  reviewed_at: null

@@ -194,10 +194,10 @@ def test_audio_sources_and_admin_endpoints(tmp_path: Path, monkeypatch) -> None:
         # Sources list and filter
         all_sources = client.get("/api/sources")
         assert all_sources.status_code == 200
-        assert len(all_sources.json()) == 55
+        assert len(all_sources.json()) == 63
         en_sources = client.get("/api/sources", params={"language": "en"})
         assert en_sources.status_code == 200
-        assert len(en_sources.json()) == 15
+        assert len(en_sources.json()) == 23
         assert all(item["language"] == "en" for item in en_sources.json())
 
         # Admin auth checks (AC-01, AC-02, AC-03, AC-05)

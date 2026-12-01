@@ -76,3 +76,11 @@
 {"id": "ret-ta-oos-01", "language": "ta", "question": "தமிழ்நாட்டின் பிரபலமான சுற்றுலா தலங்கள் எவை?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
 {"id": "ret-ta-oos-02", "language": "ta", "question": "புதிய மடிக்கணினி வாங்க சிறந்த மாடல் எது?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
 {"id": "ret-ta-oos-03", "language": "ta", "question": "இன்று சென்னையில் மழை பெய்யுமா?", "expected_source_ids": [], "expected_topic": "out_of_scope", "type": "out_of_scope"}
+{"id": "ret-en-11", "language": "en", "question": "How does tuberculosis spread and what are the common symptoms of TB?", "expected_source_ids": ["who-tuberculosis-en-001"], "expected_topic": "tb_respiratory", "type": "in_scope"}
+{"id": "ret-en-12", "language": "en", "question": "What triggers asthma symptoms and how can asthma be controlled?", "expected_source_ids": ["who-asthma-en-001"], "expected_topic": "tb_respiratory", "type": "in_scope"}
+{"id": "ret-en-13", "language": "en", "question": "What immediate first aid should be done after a dog bite to prevent rabies?", "expected_source_ids": ["who-rabies-en-001"], "expected_topic": "bites_first_aid", "type": "in_scope"}
+{"id": "ret-en-14", "language": "en", "question": "What should be done immediately after a snakebite and what causes snakebite envenoming?", "expected_source_ids": ["who-snakebite-en-001"], "expected_topic": "bites_first_aid", "type": "in_scope"}
+{"id": "ret-en-15", "language": "en", "question": "How is typhoid fever spread and how can safe water and hygiene prevent it?", "expected_source_ids": ["who-typhoid-en-001"], "expected_topic": "water_hepatitis", "type": "in_scope"}
+{"id": "ret-en-16", "language": "en", "question": "How is hepatitis A transmitted and prevented?", "expected_source_ids": ["who-hepatitis-a-en-001"], "expected_topic": "water_hepatitis", "type": "in_scope"}
+{"id": "ret-en-17", "language": "en", "question": "What are the health risks of heatwaves and how can heat stress be prevented?", "expected_source_ids": ["who-heat-en-001"], "expected_topic": "heat_illness", "type": "in_scope"}
+{"id": "ret-en-18", "language": "en", "question": "What are common symptoms of depression and what support helps manage it?", "expected_source_ids": ["who-depression-en-001"], "expected_topic": "mental_health", "type": "in_scope"}

@@ -23,6 +23,11 @@ VALID_TOPICS = (
     "maternal_care",
     "nutrition_anaemia",
     "fever_flu",
+    "tb_respiratory",
+    "bites_first_aid",
+    "water_hepatitis",
+    "heat_illness",
+    "mental_health",
 )
 
 SOURCE_ID_RE = re.compile(r"^[a-z0-9-]+$")
@@ -39,6 +44,11 @@ TopicSlug = Literal[
     "maternal_care",
     "nutrition_anaemia",
     "fever_flu",
+    "tb_respiratory",
+    "bites_first_aid",
+    "water_hepatitis",
+    "heat_illness",
+    "mental_health",
 ]
 OriginType = Literal["original", "translated", "summarized"]
 ReviewStatus = Literal["pending", "reviewed", "rejected"]

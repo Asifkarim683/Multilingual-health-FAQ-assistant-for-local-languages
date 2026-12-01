@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pickle
+import re
 import time
 from abc import ABC, abstractmethod
 from pathlib import Path
@@ -22,6 +23,7 @@ CROSS_LINGUAL_CONCEPTS: dict[str, tuple[str, ...]] = {
     ),
     "diarrhoea_ors": (
         "diarrhea", "diarrhoea", "dehydration", "ors", "oral rehydration", "zinc",
+        "drinking water", "safe water", "waterborne",
         "दस्त", "ओआरएस", "निर्जलीकरण", "जिंक", "ଝାଡ଼ା", "ଓଆରଏସ୍", "ଜଳକ୍ଷୟ",
         "ডায়রিয়া", "ওআরএস", "পানিশূন্যতা", "అతిసారం", "విరేచనాలు", "నిర్జలీకరణం",
         "வயிற்றுப்போக்கு", "நீரிழப்பு", "துத்தநாகம்",
@@ -56,16 +58,71 @@ CROSS_LINGUAL_CONCEPTS: dict[str, tuple[str, ...]] = {
         "ଜ୍ୱର", "ଥଣ୍ଡା", "କାଶ", "ফ্লু", "জ্বর", "জలుబు", "జ్వరం", "వడదెబ్బ",
         "காய்ச்சல்", "இருமல்",
     ),
+    "tuberculosis": (
+        "tuberculosis", "tb", "sputum", "lungs", "cough", "dots",
+        "टीबी", "तपेदिक", "यक्ष्मा", "ଯକ୍ଷ୍ମା", "ଟିବି", "ଶୁଖିଲା କାଶ",
+        "যক্ষ্মা", "টিবি", "క్షయ", "టీబీ", "காசநோய்", "டிபி",
+    ),
+    "asthma": (
+        "asthma", "inhaler", "wheezing", "airways", "bronchial",
+        "दमा", "अस्थमा", "ଶ୍ୱାସ", "ହাঁপানি", "শ্বাসকষ্ট", "ఆస్తమా", "ஆஸ்துமா",
+    ),
+    "rabies": (
+        "rabies", "dog bite", "animal bite", "saliva", "bite wound",
+        "रेबीज", "कुत्ते के काटने", "ଜଳାତଙ୍କ", "କୁକୁର କାମୁଡ଼ା", "ଜলাতঙ্ক", "কুকুর কামড়",
+        "రేబిస్", "కుక్క కాటు", "ரேபிஸ்", "நாய் கடி",
+    ),
+    "snakebite": (
+        "snakebite", "snake bite", "venom", "antivenom", "snake",
+        "सांप के काटने", "सर्पदंश", "ସାପ କାମୁଡ଼ା", "সাপ কামড়", "పాము కాటు", "பாம்பு கடி",
+    ),
+    "typhoid": (
+        "typhoid", "salmonella", "enteric fever", "typhoid fever",
+        "टाइफाइड", "मियादी बुखार", "ଟାଇଫଏଡ୍", "টাইফয়েড", "టైఫాయిడ్", "டைபாய்டு",
+    ),
+    "hepatitis_a": (
+        "hepatitis", "hepatitis a", "jaundice", "liver", "yellow eyes",
+        "हेपेटाइटिस", "पीलिया", "ଜଣ୍ଡିସ୍", "ହେପାଟାଇଟିସ୍", "କାମଳ",
+        "হেপাটাইটিস", "জন্ডিস", "హెపటైటిస్", "కామెర్లు", "ஹெபடைடிஸ்", "மஞ்சள் காமாலை",
+    ),
+    "heat_illness": (
+        "heat", "heatwave", "heatstroke", "sunstroke", "heat exhaustion", "cooling",
+        "लू", "हीटवेव", "गर्मी", "हीटस्ट्रोक", "ଅଂଶୁଘାତ", "ଗ୍ରୀଷ୍ମ ପ୍ରବାହ", "ଖରା",
+        "তাপপ্রবাহ", "হিটস্ট্রোক", "వడదెబ్బ", "వేడి", "வெயில்", "வெப்ப அலை", "வெப்பவாதம்",
+    ),
+    "mental_health": (
+        "depression", "mental health", "anxiety", "stress", "sadness", "psychosocial",
+        "अवसाद", "डिप्रेशन", "मानसिक स्वास्थ्य", "तनाव", "ଉଦାସୀନତା", "ମାନସିକ ସ୍ୱାସ୍ଥ୍ୟ", "ଚାପ",
+        "বিষণ্ণতা", "মানসিক স্বাস্থ্য", "డిప్రెషన్", "మానసిక ఆరోగ్యం",
+        "மன அழுத்தம்", "மனநலம்", "மனச்சோர்வு",
+    ),
 }
+
+
+def _build_concept_matchers() -> list[tuple[str, re.Pattern[str] | None, tuple[str, ...], str]]:
+    matchers: list[tuple[str, re.Pattern[str] | None, tuple[str, ...], str]] = []
+    for concept, terms in CROSS_LINGUAL_CONCEPTS.items():
+        ascii_terms = [re.escape(t) for t in terms if t.isascii()]
+        non_ascii_terms = tuple(t for t in terms if not t.isascii())
+        ascii_re = re.compile(rf"\b(?:{'|'.join(ascii_terms)})\b") if ascii_terms else None
+        expansion = f"{concept} " + " ".join(terms[:8])
+        matchers.append((concept, ascii_re, non_ascii_terms, expansion))
+    return matchers
+
+
+_CONCEPT_MATCHERS = _build_concept_matchers()
 
 
 def expand_cross_lingual_tokens(text: str) -> str:
     """Append concept tokens when multilingual health keywords appear in text."""
     lowered = text.lower()
     additions: list[str] = []
-    for concept, terms in CROSS_LINGUAL_CONCEPTS.items():
-        if any(term in lowered for term in terms):
-            additions.append(f"{concept} " + " ".join(terms[:8]))
+    for _concept, ascii_re, non_ascii_terms, expansion in _CONCEPT_MATCHERS:
+        matched = (ascii_re is not None and ascii_re.search(lowered) is not None) or any(
+            term in lowered for term in non_ascii_terms
+        )
+        if matched:
+            additions.append(expansion)
     return f"{text} {' '.join(additions)}" if additions else text
 
 

@@ -85,7 +85,7 @@ Rows in `query_logs` older than 90 days are deleted by `scripts/cleanup_logs.py`
   reviewed_by: null                    # name or initials of fluent reviewer
   reviewed_at: null
 ```
-Topic slugs: `vector_borne`, `diarrhoea_ors`, `diabetes`, `hypertension`, `immunisation`, `maternal_care`, `nutrition_anaemia`, `fever_flu`.
+Topic slugs: `vector_borne`, `diarrhoea_ors`, `diabetes`, `hypertension`, `immunisation`, `maternal_care`, `nutrition_anaemia`, `fever_flu`, `tb_respiratory`, `bites_first_aid`, `water_hepatitis`, `heat_illness`, `mental_health`.
 
 Rule: a document with `review_status != reviewed` and `origin` of `translated` or `summarized` is excluded from the stable index.
 
