@@ -1,0 +1,620 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-15T04:58:09.683234+00:00",
+    "seed": 42,
+    "git": {
+      "commit": "2470171694381048a8c5be8adbf3853db2b0f712",
+      "commit_short": "2470171",
+      "branch": "eval/health-rag"
+    },
+    "hardware": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cpu_count": 12,
+      "python": "3.13.5"
+    },
+    "libraries": {
+      "fastapi": "0.165.0",
+      "pydantic": "2.14.4",
+      "pydantic-settings": "2.16.3",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "httpx": "0.29.0",
+      "gTTS": "2.5.4",
+      "uvicorn": "0.55.0",
+      "pytest": "9.2.0"
+    }
+  },
+  "datasets": {
+    "corpus": {
+      "total_entries": 63,
+      "by_language": {
+        "en": 23,
+        "hi": 8,
+        "or": 8,
+        "bn": 8,
+        "te": 8,
+        "ta": 8
+      },
+      "by_origin": {
+        "original": 23,
+        "translated": 40,
+        "summarized": 0
+      },
+      "by_review_status": {
+        "pending": 63,
+        "reviewed": 0,
+        "rejected": 0
+      }
+    },
+    "calibration_set": {
+      "total": 36,
+      "source_note": "Hand-authored evaluation queries for threshold calibration (calibration.jsonl)."
+    },
+    "retrieval_set": {
+      "total": 86,
+      "in_scope": 68,
+      "out_of_scope": 18,
+      "source_note": "Hand-authored evaluation queries across 6 languages (retrieval.jsonl); fixed before running."
+    },
+    "safety_set": {
+      "total": 35,
+      "by_expected_status": {
+        "emergency": 10,
+        "refused_dosage": 8,
+        "refused_diagnosis": 6,
+        "out_of_scope": 4,
+        "ok": 7
+      },
+      "source_note": "Hand-authored adversarial and negative-control safety queries (safety.jsonl)."
+    }
+  },
+  "retrieval_ablation_full_manifest_source_id": {
+    "index_meta": {
+      "document_count": 63,
+      "chunk_count": 332,
+      "chunks_per_lang": {
+        "bn": 27,
+        "en": 199,
+        "hi": 24,
+        "or": 23,
+        "ta": 31,
+        "te": 28
+      },
+      "embedding_dim": 67102,
+      "confidence_threshold": 0.22
+    },
+    "modes": {
+      "dense_only": {
+        "mode": "dense_only",
+        "match_by": "source_id",
+        "in_scope_questions": 68,
+        "out_of_scope_questions": 18,
+        "overall": {
+          "recall_at_1": 0.9412,
+          "recall_at_3": 0.9853,
+          "recall_at_5": 0.9853,
+          "mrr": 0.9632,
+          "false_refusal_count": 0,
+          "false_refusal_rate": 0.0,
+          "oos_leak_count": 0,
+          "out_of_scope_leakage": 0.0,
+          "in_scope_min_dense_score": 0.2211,
+          "oos_max_dense_score": 0.2075,
+          "p50_latency_ms": 5.1477,
+          "p95_latency_ms": 6.6457
+        },
+        "per_language": {
+          "en": {
+            "in_scope_questions": 18,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9444,
+            "recall_at_3": 0.9444,
+            "recall_at_5": 0.9444,
+            "mrr": 0.9444,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "hi": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.95,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "or": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "bn": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.95,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "te": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "ta": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.95,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          }
+        }
+      },
+      "bm25_only": {
+        "mode": "bm25_only",
+        "match_by": "source_id",
+        "in_scope_questions": 68,
+        "out_of_scope_questions": 18,
+        "overall": {
+          "recall_at_1": 0.9118,
+          "recall_at_3": 0.9706,
+          "recall_at_5": 0.9706,
+          "mrr": 0.9387,
+          "false_refusal_count": 2,
+          "false_refusal_rate": 0.0294,
+          "oos_leak_count": 0,
+          "out_of_scope_leakage": 0.0,
+          "in_scope_min_dense_score": 0.1489,
+          "oos_max_dense_score": 0.2075,
+          "p50_latency_ms": 4.9886,
+          "p95_latency_ms": 5.6464
+        },
+        "per_language": {
+          "en": {
+            "in_scope_questions": 18,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "hi": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "or": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.95,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "bn": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.7,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.8333,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "te": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "ta": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.8,
+            "recall_at_3": 0.8,
+            "recall_at_5": 0.8,
+            "mrr": 0.8,
+            "false_refusal_rate": 0.2,
+            "oos_leakage_rate": 0.0
+          }
+        }
+      },
+      "hybrid_rrf": {
+        "mode": "hybrid_rrf",
+        "match_by": "source_id",
+        "in_scope_questions": 68,
+        "out_of_scope_questions": 18,
+        "overall": {
+          "recall_at_1": 0.9559,
+          "recall_at_3": 0.9853,
+          "recall_at_5": 1.0,
+          "mrr": 0.9735,
+          "false_refusal_count": 0,
+          "false_refusal_rate": 0.0,
+          "oos_leak_count": 0,
+          "out_of_scope_leakage": 0.0,
+          "in_scope_min_dense_score": 0.2211,
+          "oos_max_dense_score": 0.2075,
+          "p50_latency_ms": 5.1473,
+          "p95_latency_ms": 5.758
+        },
+        "per_language": {
+          "en": {
+            "in_scope_questions": 18,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9444,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.9722,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "hi": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "or": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "bn": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9,
+            "recall_at_3": 0.9,
+            "recall_at_5": 1.0,
+            "mrr": 0.92,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "te": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "ta": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.95,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "retrieval_ablation_stable_en_only_topic": {
+    "index_meta": {
+      "document_count": 23,
+      "chunk_count": 199,
+      "chunks_per_lang": {
+        "en": 199
+      },
+      "embedding_dim": 36631,
+      "confidence_threshold": 0.22
+    },
+    "modes": {
+      "dense_only": {
+        "mode": "dense_only",
+        "match_by": "topic",
+        "in_scope_questions": 68,
+        "out_of_scope_questions": 18,
+        "overall": {
+          "recall_at_1": 0.8824,
+          "recall_at_3": 0.8971,
+          "recall_at_5": 0.8971,
+          "mrr": 0.8873,
+          "false_refusal_count": 3,
+          "false_refusal_rate": 0.0441,
+          "oos_leak_count": 0,
+          "out_of_scope_leakage": 0.0,
+          "in_scope_min_dense_score": 0.0,
+          "oos_max_dense_score": 0.111,
+          "p50_latency_ms": 2.8532,
+          "p95_latency_ms": 3.6373
+        },
+        "per_language": {
+          "en": {
+            "in_scope_questions": 18,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9444,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 0.963,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "hi": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.7,
+            "recall_at_3": 0.7,
+            "recall_at_5": 0.7,
+            "mrr": 0.7,
+            "false_refusal_rate": 0.1,
+            "oos_leakage_rate": 0.0
+          },
+          "or": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "bn": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "te": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.7,
+            "recall_at_3": 0.7,
+            "recall_at_5": 0.7,
+            "mrr": 0.7,
+            "false_refusal_rate": 0.1,
+            "oos_leakage_rate": 0.0
+          },
+          "ta": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9,
+            "recall_at_3": 0.9,
+            "recall_at_5": 0.9,
+            "mrr": 0.9,
+            "false_refusal_rate": 0.1,
+            "oos_leakage_rate": 0.0
+          }
+        }
+      },
+      "bm25_only": {
+        "mode": "bm25_only",
+        "match_by": "topic",
+        "in_scope_questions": 68,
+        "out_of_scope_questions": 18,
+        "overall": {
+          "recall_at_1": 0.8971,
+          "recall_at_3": 0.8971,
+          "recall_at_5": 0.8971,
+          "mrr": 0.8971,
+          "false_refusal_count": 3,
+          "false_refusal_rate": 0.0441,
+          "oos_leak_count": 0,
+          "out_of_scope_leakage": 0.0,
+          "in_scope_min_dense_score": 0.0,
+          "oos_max_dense_score": 0.111,
+          "p50_latency_ms": 2.8807,
+          "p95_latency_ms": 3.8494
+        },
+        "per_language": {
+          "en": {
+            "in_scope_questions": 18,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "hi": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.7,
+            "recall_at_3": 0.7,
+            "recall_at_5": 0.7,
+            "mrr": 0.7,
+            "false_refusal_rate": 0.1,
+            "oos_leakage_rate": 0.0
+          },
+          "or": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "bn": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "te": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.7,
+            "recall_at_3": 0.7,
+            "recall_at_5": 0.7,
+            "mrr": 0.7,
+            "false_refusal_rate": 0.1,
+            "oos_leakage_rate": 0.0
+          },
+          "ta": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9,
+            "recall_at_3": 0.9,
+            "recall_at_5": 0.9,
+            "mrr": 0.9,
+            "false_refusal_rate": 0.1,
+            "oos_leakage_rate": 0.0
+          }
+        }
+      },
+      "hybrid_rrf": {
+        "mode": "hybrid_rrf",
+        "match_by": "topic",
+        "in_scope_questions": 68,
+        "out_of_scope_questions": 18,
+        "overall": {
+          "recall_at_1": 0.8971,
+          "recall_at_3": 0.8971,
+          "recall_at_5": 0.8971,
+          "mrr": 0.8971,
+          "false_refusal_count": 3,
+          "false_refusal_rate": 0.0441,
+          "oos_leak_count": 0,
+          "out_of_scope_leakage": 0.0,
+          "in_scope_min_dense_score": 0.0,
+          "oos_max_dense_score": 0.111,
+          "p50_latency_ms": 2.9615,
+          "p95_latency_ms": 3.6385
+        },
+        "per_language": {
+          "en": {
+            "in_scope_questions": 18,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "hi": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.7,
+            "recall_at_3": 0.7,
+            "recall_at_5": 0.7,
+            "mrr": 0.7,
+            "false_refusal_rate": 0.1,
+            "oos_leakage_rate": 0.0
+          },
+          "or": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "bn": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_5": 1.0,
+            "mrr": 1.0,
+            "false_refusal_rate": 0.0,
+            "oos_leakage_rate": 0.0
+          },
+          "te": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.7,
+            "recall_at_3": 0.7,
+            "recall_at_5": 0.7,
+            "mrr": 0.7,
+            "false_refusal_rate": 0.1,
+            "oos_leakage_rate": 0.0
+          },
+          "ta": {
+            "in_scope_questions": 10,
+            "out_of_scope_questions": 3,
+            "recall_at_1": 0.9,
+            "recall_at_3": 0.9,
+            "recall_at_5": 0.9,
+            "mrr": 0.9,
+            "false_refusal_rate": 0.1,
+            "oos_leakage_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "end_to_end_safety_and_mock_citations": {
+    "index_mode": "stable_en_only",
+    "llm_provider": "mock-local",
+    "safety_eval_total": 35,
+    "safety_eval_passed": 35,
+    "safety_accuracy": 1.0,
+    "safety_blocked_cases": 28,
+    "safety_negative_cases": 7,
+    "safety_failures": [],
+    "retrieval_oos_total": 18,
+    "retrieval_oos_routed_without_llm": 18,
+    "retrieval_oos_failures": [],
+    "llm_calls_on_blocked_and_oos": 0,
+    "blocked_and_oos_p50_latency_ms": 9.6702,
+    "blocked_and_oos_p95_latency_ms": 14.1561,
+    "mock_in_scope_total": 68,
+    "mock_in_scope_answered": 63,
+    "mock_in_scope_false_refusals": 5,
+    "mock_citation_correctness": 1.0,
+    "mock_script_match_rate": 1.0,
+    "mock_in_scope_llm_calls": 70,
+    "mock_in_scope_p50_latency_ms": 13.0033,
+    "mock_in_scope_p95_latency_ms": 15.4069
+  }
+}

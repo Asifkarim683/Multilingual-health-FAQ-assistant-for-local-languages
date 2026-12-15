@@ -1,0 +1,4 @@
+﻿
+> health-faq-frontend@2.0.0 lint
+> eslint src
+

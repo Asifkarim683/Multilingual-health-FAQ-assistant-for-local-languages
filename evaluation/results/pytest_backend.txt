@@ -1,0 +1,62 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- D:\SELF\Multilingual health FAQ assistant for local languages\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\SELF\Multilingual health FAQ assistant for local languages\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 46 items
+
+backend\tests\integration\test_api_complete.py::test_ask_pipeline_cache_privacy_and_feedback PASSED [  2%]
+backend\tests\integration\test_api_complete.py::test_audio_sources_and_admin_endpoints PASSED [  4%]
+backend\tests\integration\test_api_complete.py::test_rate_limiter_proxy_and_malformed_inputs PASSED [  6%]
+backend\tests\integration\test_api_complete.py::test_openapi_runtime_matches_documented_spec PASSED [  8%]
+backend\tests\integration\test_health_and_languages.py::test_health_degraded_without_index_and_ok_with_index PASSED [ 10%]
+backend\tests\integration\test_health_and_languages.py::test_app_refuses_to_start_when_embeddings_mismatch_chunks PASSED [ 13%]
+backend\tests\integration\test_health_and_languages.py::test_languages_endpoint_contract PASSED [ 15%]
+backend\tests\integration\test_health_and_languages.py::test_not_found_returns_standard_error_envelope PASSED [ 17%]
+backend\tests\integration\test_health_and_languages.py::test_app_fails_fast_on_missing_config PASSED [ 19%]
+backend\tests\unit\test_cleaner_and_chunker.py::test_cleaner_normalizes_nfc_strips_controls_and_preserves_danda PASSED [ 21%]
+backend\tests\unit\test_cleaner_and_chunker.py::test_sentence_splitter_handles_indic_and_latin_scripts PASSED [ 23%]
+backend\tests\unit\test_cleaner_and_chunker.py::test_chunk_document_respects_size_overlap_and_row_indices PASSED [ 26%]
+backend\tests\unit\test_core_config.py::test_settings_llm_configured_and_cors PASSED [ 28%]
+backend\tests\unit\test_core_config.py::test_repo_languages_yaml_is_valid PASSED [ 30%]
+backend\tests\unit\test_core_config.py::test_languages_yaml_fails_fast_on_invalid_config PASSED [ 32%]
+backend\tests\unit\test_core_config.py::test_json_log_formatter_includes_request_id PASSED [ 34%]
+backend\tests\unit\test_db.py::test_migrations_create_tables_and_are_idempotent PASSED [ 36%]
+backend\tests\unit\test_db.py::test_schema_constraints_and_feedback_cascade PASSED [ 39%]
+backend\tests\unit\test_generation.py::test_prompt_builder_formats_passages_and_retry_hint PASSED [ 41%]
+backend\tests\unit\test_generation.py::test_gemini_provider_model_chain_fallback_and_config_errors PASSED [ 43%]
+backend\tests\unit\test_generation.py::test_verify_generated_answer_postchecks PASSED [ 45%]
+backend\tests\unit\test_generation.py::test_generator_retry_on_wrong_language_and_extractive_fallback PASSED [ 47%]
+backend\tests\unit\test_generation.py::test_extractive_answer_builds_grounded_citations PASSED [ 50%]
+backend\tests\unit\test_ingestion_and_embedder.py::test_local_tfidf_embedder_save_and_load PASSED [ 52%]
+backend\tests\unit\test_ingestion_and_embedder.py::test_hosted_gemini_embedder_mocked_http PASSED [ 54%]
+backend\tests\unit\test_ingestion_and_embedder.py::test_build_index_stable_vs_experimental_and_integrity PASSED [ 56%]
+backend\tests\unit\test_manifest.py::test_manifest_entry_rejects_invalid_fields PASSED [ 58%]
+backend\tests\unit\test_manifest.py::test_duplicate_source_id_rejected PASSED [ 60%]
+backend\tests\unit\test_manifest.py::test_validate_manifest_detects_missing_file_and_hash_mismatch PASSED [ 63%]
+backend\tests\unit\test_manifest.py::test_stable_index_eligibility_rule PASSED [ 65%]
+backend\tests\unit\test_manifest.py::test_repo_manifest_is_valid_offline PASSED [ 67%]
+backend\tests\unit\test_retrieval.py::test_normalizer_typos_colloquials_and_nfc PASSED [ 69%]
+backend\tests\unit\test_retrieval.py::test_bm25_multilingual_tokenization_and_scoring PASSED [ 71%]
+backend\tests\unit\test_retrieval.py::test_rrf_fusion_and_context_pruning PASSED [ 73%]
+backend\tests\unit\test_retrieval.py::test_vector_store_search_language_preference_and_fallback PASSED [ 76%]
+backend\tests\unit\test_safety.py::test_safety_configs_load_and_fail_fast PASSED [ 78%]
+backend\tests\unit\test_safety.py::test_emergency_exact_proximity_typo_and_priority PASSED [ 80%]
+backend\tests\unit\test_safety.py::test_dosage_diagnosis_refusals_and_safe_negatives PASSED [ 82%]
+backend\tests\unit\test_safety.py::test_safety_runs_before_cache_and_never_calls_llm PASSED [ 84%]
+backend\tests\unit\test_safety.py::test_confidence_gate_and_script_language_resolution PASSED [ 86%]
+backend\tests\unit\test_safety.py::test_full_safety_eval_dataset_scores_100_percent PASSED [ 89%]
+backend\tests\unit\test_setup.py::test_backend_package_importable PASSED [ 91%]
+backend\tests\unit\test_tts.py::test_clean_text_for_speech_strips_citations_links_and_bullets PASSED [ 93%]
+backend\tests\unit\test_tts.py::test_speech_synthesizer_isolates_cache_by_language_and_coalesces_concurrent PASSED [ 95%]
+backend\tests\unit\test_tts.py::test_audio_endpoint_rejects_script_mismatched_extractive_answer PASSED [ 97%]
+backend\tests\unit\test_tts.py::test_gemini_tts_synthesizes_odia_wav_and_isolates_provider_cache PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\SELF\Multilingual health FAQ assistant for local languages\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 46 passed, 1 warning in 8.89s ========================

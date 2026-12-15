@@ -1,0 +1,232 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-15T04:54:46.379416+00:00",
+    "seed": 42,
+    "git": {
+      "commit": "2470171694381048a8c5be8adbf3853db2b0f712",
+      "commit_short": "2470171",
+      "branch": "eval/health-rag"
+    },
+    "hardware": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cpu_count": 12,
+      "python": "3.13.5"
+    },
+    "libraries": {
+      "fastapi": "0.165.0",
+      "pydantic": "2.14.4",
+      "pydantic-settings": "2.16.3",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "httpx": "0.29.0",
+      "gTTS": "2.5.4",
+      "uvicorn": "0.55.0",
+      "pytest": "9.2.0"
+    }
+  },
+  "live_llm_sample": {
+    "skipped": false,
+    "configured_model_chain": [
+      "gemini-3.5-flash-lite",
+      "gemini-flash-lite-latest",
+      "gemini-3.5-flash"
+    ],
+    "actual_models_called": [
+      "gemini-3.5-flash-lite"
+    ],
+    "llm_api_calls": 16,
+    "sample_size": 18,
+    "per_lang_sample": 3,
+    "answered_ok": 16,
+    "llm_mode_count": 16,
+    "extractive_fallback_count": 0,
+    "citation_correctness": 1.0,
+    "script_match_rate": 1.0,
+    "p50_latency_ms": 3631.24,
+    "p95_latency_ms": 5880.641,
+    "records": [
+      {
+        "id": "ret-en-14",
+        "language": "en",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 4271.32
+      },
+      {
+        "id": "ret-en-13",
+        "language": "en",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 3451.04
+      },
+      {
+        "id": "ret-en-05",
+        "language": "en",
+        "status": "emergency",
+        "generation_mode": "none",
+        "citation_valid": false,
+        "script_match": true,
+        "postcheck_passed": false,
+        "latency_ms": 9.28
+      },
+      {
+        "id": "ret-hi-08",
+        "language": "hi",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 6774.11
+      },
+      {
+        "id": "ret-hi-06",
+        "language": "hi",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 4421.93
+      },
+      {
+        "id": "ret-hi-01",
+        "language": "hi",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 3025.68
+      },
+      {
+        "id": "ret-or-08",
+        "language": "or",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 2932.7
+      },
+      {
+        "id": "ret-or-09",
+        "language": "or",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 2712.73
+      },
+      {
+        "id": "ret-or-04",
+        "language": "or",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 5379.34
+      },
+      {
+        "id": "ret-bn-10",
+        "language": "bn",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 2150.37
+      },
+      {
+        "id": "ret-bn-07",
+        "language": "bn",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 5561.21
+      },
+      {
+        "id": "ret-bn-08",
+        "language": "bn",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 2049.66
+      },
+      {
+        "id": "ret-te-09",
+        "language": "te",
+        "status": "out_of_scope",
+        "generation_mode": "none",
+        "citation_valid": false,
+        "script_match": true,
+        "postcheck_passed": false,
+        "latency_ms": 15.02
+      },
+      {
+        "id": "ret-te-01",
+        "language": "te",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 4083.34
+      },
+      {
+        "id": "ret-te-04",
+        "language": "te",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 3540.51
+      },
+      {
+        "id": "ret-ta-06",
+        "language": "ta",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 5722.97
+      },
+      {
+        "id": "ret-ta-08",
+        "language": "ta",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 3819.22
+      },
+      {
+        "id": "ret-ta-05",
+        "language": "ta",
+        "status": "ok",
+        "generation_mode": "llm",
+        "citation_valid": true,
+        "script_match": true,
+        "postcheck_passed": true,
+        "latency_ms": 3721.97
+      }
+    ]
+  }
+}

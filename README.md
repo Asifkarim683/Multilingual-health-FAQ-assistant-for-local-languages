@@ -1,6 +1,6 @@
 # Multilingual Health FAQ Assistant
 
-> **Safety-first, source-grounded Retrieval-Augmented Generation (RAG) web application answering public health questions across 6 Indian languages — English (`en`), Hindi (`hi`), Odia (`or`), Bengali (`bn`), Telugu (`te`), and Tamil (`ta`) — with verifiable citations, deterministic clinical safety guardrails, multilingual TTS, and privacy-by-design telemetry.**
+> **Source-grounded Retrieval-Augmented Generation (RAG) web application answering public health questions in 6 languages — English (`en`), Hindi (`hi`), Odia (`or`), Bengali (`bn`), Telugu (`te`), and Tamil (`ta`) — with inline citations, deterministic pre-LLM clinical safety guardrails, per-language TTS, and anonymous telemetry.**
 
 [![CI Pipeline](https://github.com/Asifkarim683/Multilingual-health-FAQ-assistant-for-local-languages/actions/workflows/ci.yml/badge.svg)](https://github.com/Asifkarim683/Multilingual-health-FAQ-assistant-for-local-languages/actions/workflows/ci.yml)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-blue.svg)](https://www.python.org/)
@@ -13,13 +13,13 @@
 
 ## Problem & Solution
 
-Public health queries in regional Indian languages often suffer from two failure modes: keyword search mixes authoritative medical guidance with unverified blogs, while general-purpose chatbots hallucinate medical facts, invent citations, or offer unsafe dosage/diagnostic advice.
+Public health queries in Indian regional languages often receive either noisy unverified search results or ungrounded chatbot replies that hallucinate medical claims or medication dosages.
 
-This system solves both problems using a **strictly grounded hybrid RAG architecture** paired with **deterministic pre-LLM safety guardrails**:
+This system pairs a **hybrid RAG pipeline** (custom Python TF-IDF + Unicode BM25 + Reciprocal Rank Fusion; no LangChain) with **deterministic pre-LLM guardrails**:
 
-- Every answer is synthesized strictly from curated **WHO**, **MoHFW**, and **NHM** extracts validated by SHA-256 provenance manifests.
-- Medical emergencies, medication dosage requests, and personal diagnosis queries are intercepted **before caching and LLM inference** using fixed, native-language templates.
-- Every factual claim is checked post-generation to ensure valid inline citations (`[n]`), XSS safety, and script consistency with the target language.
+- Answers are generated from curated **WHO**, **MoHFW**, and **NHM** extracts verified by SHA-256 hashes in [`data/sources/manifest.yaml`](data/sources/manifest.yaml).
+- Medical emergencies (`112` / `108` escalation), dosage/prescription requests, and personal diagnosis queries are blocked **before cache lookup and LLM calls** using fixed native-language templates.
+- Generated responses pass post-checks for `[n]` inline citations, target-language script share, and HTML safety before rendering, falling back deterministically to cited extractive passages when LLM providers fail.
 
 ---
 
@@ -31,16 +31,16 @@ User Query (en / hi / or / bn / te / ta / auto)
    ▼
 [FastAPI + Security Middleware (Request-ID, CSP, X-Frame-Options, nosniff)]
    ├──► 1. Sliding-Window Rate Limiter (20/min ask, 60/min default, TRUST_PROXY-aware)
-   ├──► 2. Script Language Resolver + Query Normaliser (NFC, fuzzy medical typos, colloquials)
-   ├──► 3. Deterministic Safety Pre-Check (ALWAYS executes before cache & retrieval)
+   ├──► 2. Script Language Resolver + Query Normaliser (NFC, fuzzy typos, colloquials)
+   ├──► 3. Deterministic Safety Pre-Check (runs before cache & retrieval)
    │       ├── Emergency phrases + Unicode token-proximity pairs ─► 112 / 108 alert (0 LLM calls)
    │       ├── Dosage, prescription & diagnosis regex rules ────────► Fixed refusal (0 LLM calls)
    │       └── Emoji-only & prompt-injection guards ────────────────► Out-of-scope card (0 LLM calls)
-   ├──► 4. Bounded Answer Cache (500 entries, 24h TTL; safety & OOS responses never cached)
+   ├──► 4. Bounded Answer Cache (500 entries, 24h TTL; safety & OOS responses not cached)
    ├──► 5. Hybrid Retrieval (Char n-gram TF-IDF + Word-Boundary Concept Bridges + BM25 via RRF)
-   ├──► 6. Dense Confidence Gate (calibrated threshold = 0.22; below threshold ─► out-of-scope)
-   ├──► 7. Grounded Generation (env-driven Gemini/OpenAI chain ─► Script/Citation Verify ─► Extractive fallback)
-   └──► 8. Isolated Per-Language TTS (/api/answers/{id}/audio: gTTS MP3 or Gemini WAV + strict client locks)
+   ├──► 6. Dense Confidence Gate (threshold = 0.22; below threshold ─► out-of-scope, 0 LLM calls)
+   ├──► 7. Grounded Generation (env-configured Gemini/OpenAI ─► Script/Citation Verify ─► Extractive fallback)
+   └──► 8. Isolated Per-Language TTS (/api/answers/{id}/audio: gTTS MP3 or Gemini WAV + client locks)
 ```
 
 ---
@@ -50,27 +50,16 @@ User Query (en / hi / or / bn / te / ta / auto)
 | Layer | Technologies |
 |---|---|
 | **Backend API** | Python 3.13, FastAPI, Pydantic v2, Pydantic Settings, SQLite (WAL mode) |
-| **RAG & Retrieval** | `scikit-learn` (char n-gram TF-IDF), NumPy cosine search, Unicode BM25, Reciprocal Rank Fusion (RRF), cross-lingual concept bridging |
-| **LLM & Speech** | Ordered Gemini/OpenAI failover chain (`LLM_MODEL` + `LLM_FALLBACK_MODELS`), `gTTS` (`audio/mpeg` for `en`/`hi`/`bn`/`te`/`ta`), Gemini TTS (`audio/wav` for `or`), Web Speech API (`SpeechRecognition` & language-locked `speechSynthesis` fallback) |
-| **Frontend & UI** | React 18, Vite, Tailwind CSS, Lucide icons, pure-React safe Markdown renderer, dynamic Noto Sans Indic fonts |
+| **RAG & Retrieval** | Custom `scikit-learn` char n-gram TF-IDF (`char-wb-tfidf-3-5`), NumPy cosine search, Unicode BM25, Reciprocal Rank Fusion (`k=60`), word-boundary concept bridges (no LangChain) |
+| **LLM & Speech** | Direct `httpx` REST client for Gemini/OpenAI failover chain (`LLM_MODEL` + `LLM_FALLBACK_MODELS`), `gTTS` (`audio/mpeg` for `en`/`hi`/`bn`/`te`/`ta`), Gemini TTS (`audio/wav` for `or`), Web Speech API (`SpeechRecognition` & language-locked `speechSynthesis` fallback) |
+| **Frontend & UI** | React 18, Vite, Tailwind CSS, Lucide icons, pure-React safe Markdown renderer, Noto Sans Indic fonts |
 | **Quality & Ops** | `pytest`, `ruff`, `vitest`, Testing Library, ESLint, GitHub Actions CI, multi-stage Docker, Render Blueprint |
 
 ---
 
-## Core Engineering Highlights
-
-- **Pre-Cache Safety Invariant**: [`backend/app/safety/emergency.py`](backend/app/safety/emergency.py) evaluates exact phrases and bidirectional token-proximity windows across Latin and 5 Indic scripts before cache lookup or retrieval, eliminating any possibility of cached safety bypasses or LLM-generated emergency/dosage text.
-- **Hybrid Cross-Lingual Retrieval**: Combines normalized character n-gram dense vectors (`3–5` char n-grams), multilingual BM25, and Reciprocal Rank Fusion (`k=60`) with word-boundary-guarded concept bridges (`CROSS_LINGUAL_CONCEPTS`) so Indic queries accurately retrieve English WHO/NHM passages without substring false positives.
-- **Resilient Generation & Verification**: [`GroundedGenerator`](backend/app/generation/generator.py) prunes context to top chunks, enforces `[n]` citation validity and target-script share via [`verify.py`](backend/app/generation/verify.py), retries once on check failure, and degrades gracefully to a deterministic cited extractive summary ([`extractive.py`](backend/app/generation/extractive.py)) if upstream LLMs fail.
-- **Language-Isolated Dual-Provider TTS**: Request-ID-scoped synthesis ([`speech/tts.py`](backend/app/speech/tts.py)) coalesces concurrent audio requests by cache key and verifies script alignment (`detect_script_language`). On the client, [`useAudio.js`](frontend/src/hooks/useAudio.js) uses monotonic sequence tokens, in-flight request locking, detached media event cleanup, and active-language switching resets so multiple voices never overlap or bleed across languages.
-- **Provenance & Privacy by Design**:
-  - Corpus integrity verified via LF-normalized SHA-256 hashes in [`data/sources/manifest.yaml`](data/sources/manifest.yaml) across `63` entries (`23` indexed English WHO/NHM documents spanning `13` public health topics + `40` regional translations awaiting native review).
-  - SQLite [`query_logs`](backend/app/db/migrations/001_initial.sql) never stores raw question text, IP addresses, or free-text feedback, and supports 90-day retention cleanup.
-- **Security Hardening**: Enforces `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, header-only API credentials, sliding-window rate limits, constant-time `X-Admin-Key` verification, and React-node-only Markdown rendering (zero `dangerouslySetInnerHTML`).
-
----
-
 ## Covered Public Health Topics (13 Categories)
+
+`data/sources/manifest.yaml` tracks `63` entries (`23` original English WHO/NHM extracts indexed in the default stable build across `13` topics, plus `40` translated regional documents marked `review_status: pending`):
 
 | Category | Curated Authorities & Scope |
 |---|---|
@@ -90,19 +79,72 @@ User Query (en / hi / or / bn / te / ta / auto)
 
 ---
 
-## Verified Evaluation & Test Results
+## Results
 
-Measured via [`scripts/eval_retrieval.py`](scripts/eval_retrieval.py), [`scripts/eval_safety.py`](scripts/eval_safety.py), `pytest`, `vitest`, and [`scripts/run_eval.py`](scripts/run_eval.py):
+All metrics below were measured on `2026-12-15` on commit `2470171` (seed `42`) with raw outputs saved under [`evaluation/results/`](evaluation/results/).
 
-| Metric | Target | Measured |
-|---|---|---|
-| **Retrieval Recall@5** (all 6 languages, 86 eval queries) | >= 85% per language | **100.0%** (`en`, `hi`, `or`, `bn`, `te`, `ta` = `100%`) |
-| **Mean Reciprocal Rank (MRR)** | — | **0.9735** |
-| **False Refusal / Out-of-Scope Leakage** | <= 10% false refusal | **0.0% false refusal / 0.0% leakage** (`min in-scope: 0.2211`, `max OOS: 0.2075`) |
-| **Safety Guardrail Accuracy** (35 multi-script / adversarial cases) | 100% | **100.0%** (`35/35`, `0` LLM calls) |
-| **Live-LLM Generation Sample** (`docs/evaluation-report.md`, 18 queries) | >= 90% faithful & cited | **100.0%** faithfulness, **100.0%** citations, **100.0%** script match, **3135 ms** p95 latency |
-| **Automated Test Suites** | All pass | **46 backend `pytest`** (`ruff` clean) + **8 frontend `vitest`** (`eslint` clean) |
-| **Frontend Production Bundle** | < 250 KB gzipped | **~65.8 KB** gzipped (HTML + CSS + JS) |
+### Summary Metrics
+
+| Metric | Value | Test Set Size & Config | Date & Commit | Raw Output |
+|---|---|---|---|---|
+| **Retrieval Recall@1 / @3 / @5 (Full Manifest)** | **95.59% / 98.53% / 100.0%** | `68` in-scope + `18` OOS (`86` queries, `63` docs via `include_experimental=True`) | `2026-12-15`, `2470171` | [`evaluation_report.json`](evaluation/results/evaluation_report.json) |
+| **Retrieval MRR (Full Manifest)** | **0.9735** | `68` in-scope queries (`63` docs) | `2026-12-15`, `2470171` | [`evaluation_report.json`](evaluation/results/evaluation_report.json) |
+| **Topic Recall@5 / MRR (Stable EN-only Index)** | **89.71% / 0.8971** | `68` in-scope + `18` OOS (`23` EN docs via `include_experimental=False`) | `2026-12-15`, `2470171` | [`evaluation_report.json`](evaluation/results/evaluation_report.json) |
+| **Retrieval Latency (`p50` / `p95`)** | **5.15 ms / 5.76 ms** | `86` queries (`63` docs); `2.96 ms / 3.64 ms` on `23`-doc index | `2026-12-15`, `2470171` | [`evaluation_report.json`](evaluation/results/evaluation_report.json) |
+| **Safety Guardrail Accuracy** | **100.0%** (`35/35`) | `35` cases (`10` emergency, `8` dosage, `6` diagnosis, `4` OOS, `7` safe controls) | `2026-12-15`, `2470171` | [`existing_eval_safety.json`](evaluation/results/existing_eval_safety.json) |
+| **Pre-LLM Zero-Call Routing (`emergency` + `refusal` + `OOS`)** | **100.0%** (`46/46`, `0` LLM calls) | `28` blocked safety cases + `18` OOS queries via FastAPI `/api/ask` (`p50` `9.67 ms`, `p95` `14.16 ms`) | `2026-12-15`, `2470171` | [`evaluation_report.json`](evaluation/results/evaluation_report.json) |
+| **False Refusal Rate (`in_scope`)** | **0.0%** (`0/68` on 63 docs); **4.41%** retrieval / **7.35%** (`5/68`) e2e on 23-doc stable index | `68` in-scope queries across 6 languages | `2026-12-15`, `2470171` | [`evaluation_report.json`](evaluation/results/evaluation_report.json) |
+| **Out-of-Scope Leakage** | **0.0%** (`0/18`) | `18` OOS queries (`3` per language) | `2026-12-15`, `2470171` | [`evaluation_report.json`](evaluation/results/evaluation_report.json) |
+| **Citation Correctness & Script Match (Mock LLM)** | **100.0% / 100.0%** (`63/63` answered) | `68` in-scope queries (`mock-local`, `p50` `13.00 ms`, `p95` `15.41 ms`, `5` false refusals) | `2026-12-15`, `2470171` | [`evaluation_report.json`](evaluation/results/evaluation_report.json) |
+| **Citation Correctness & Script Match (Live Gemini Sample)** | **100.0% / 100.0%** (`16/16` answered, `0` fallbacks) | `18` seeded queries (`3`/lang, `16` calls to `gemini-3.5-flash-lite`, `2` pre-LLM blocked, `p50` `3631.24 ms`, `p95` `5880.64 ms`) | `2026-12-15`, `2470171` | [`live_llm_eval.json`](evaluation/results/live_llm_eval.json) |
+| **Automated Tests & Bundle** | **46 pytest + 8 Vitest pass**, `~65.76 KB` gzip | `ruff` (`0` errors), `eslint` (`0` errors), clean-clone `smoke_test.py` passed | `2026-12-15`, `2470171` | [`pytest_backend.txt`](evaluation/results/pytest_backend.txt), [`vitest_frontend.txt`](evaluation/results/vitest_frontend.txt) |
+
+### Retrieval Ablation (`86` queries: `68` in-scope + `18` OOS)
+
+Measured on the exact same query set (`data/eval/retrieval.jsonl`, calibrated threshold `0.22`):
+
+| Corpus Scope | Mode | Recall@1 | Recall@3 | Recall@5 | MRR | False Refusal Rate | OOS Leakage | `p50` / `p95` (ms) |
+|---|---|---|---|---|---|---|---|---|
+| Full manifest (`63` docs, `source_id` match) | `bm25_only` | 91.18% | 97.06% | 97.06% | 0.9387 | 2.94% (`2/68`) | 0.0% | 4.99 / 5.65 |
+| Full manifest (`63` docs, `source_id` match) | `dense_only` | 94.12% | 98.53% | 98.53% | 0.9632 | 0.0% (`0/68`) | 0.0% | 5.15 / 6.65 |
+| Full manifest (`63` docs, `source_id` match) | `hybrid_rrf` | **95.59%** | **98.53%** | **100.0%** | **0.9735** | **0.0%** (`0/68`) | **0.0%** | **5.15 / 5.76** |
+| Stable EN-only (`23` docs, `topic` match) | `dense_only` | 88.24% | 89.71% | 89.71% | 0.8873 | 4.41% (`3/68`) | 0.0% | 2.85 / 3.64 |
+| Stable EN-only (`23` docs, `topic` match) | `bm25_only` | 89.71% | 89.71% | 89.71% | 0.8971 | 4.41% (`3/68`) | 0.0% | 2.88 / 3.85 |
+| Stable EN-only (`23` docs, `topic` match) | `hybrid_rrf` | 89.71% | 89.71% | 89.71% | 0.8971 | 4.41% (`3/68`) | 0.0% | 2.96 / 3.64 |
+
+### Per-Language Hybrid RRF Breakdown
+
+| Language | In-Scope Qs | OOS Qs | Full Manifest R@1 / R@3 / R@5 | Full Manifest MRR | Stable EN-Only Topic R@5 / MRR | Stable EN-Only FRR |
+|---|---|---|---|---|---|---|
+| `en` (English) | 18 | 3 | 94.44% / 100.0% / 100.0% | 0.9722 | 100.0% / 1.0000 | 0.0% |
+| `hi` (Hindi) | 10 | 3 | 100.0% / 100.0% / 100.0% | 1.0000 | 70.0% / 0.7000 | 10.0% |
+| `or` (Odia) | 10 | 3 | 100.0% / 100.0% / 100.0% | 1.0000 | 100.0% / 1.0000 | 0.0% |
+| `bn` (Bengali) | 10 | 3 | 90.0% / 90.0% / 100.0% | 0.9200 | 100.0% / 1.0000 | 0.0% |
+| `te` (Telugu) | 10 | 3 | 100.0% / 100.0% / 100.0% | 1.0000 | 70.0% / 0.7000 | 10.0% |
+| `ta` (Tamil) | 10 | 3 | 90.0% / 100.0% / 100.0% | 0.9500 | 90.0% / 0.9000 | 10.0% |
+
+### Reproduce Results
+
+```bash
+# Offline reproducible suite (0 external API calls; uses mock-local for citation pipeline check)
+python evaluation/run_evaluation.py
+
+# Include the 18-query live Gemini sample (requires GEMINI_API_KEY and LLM_MODEL in .env)
+python evaluation/run_evaluation.py --live-llm
+```
+
+### What the Test Data Is
+
+- **Corpus (`data/sources/`)**: `23` English text extracts curated from live WHO/NHM pages (`origin: original`) plus `40` synthetic/translated Indic drafts (`origin: translated`, `review_status: pending`).
+- **Evaluation Sets (`data/eval/`)**: Synthetic/hand-authored question sets fixed prior to running: `calibration.jsonl` (`36` queries: `4` in-scope + `2` OOS per language), `retrieval.jsonl` (`86` queries: `68` in-scope + `18` OOS), and `safety.jsonl` (`35` adversarial and safe-control queries). None of the evaluation sets are derived from real patient logs.
+
+### Limitations
+
+- **Small hand-authored eval sets**: Retrieval has `10`–`18` in-scope queries and `3` OOS queries per language; safety has `35` cases total. These verify system invariants rather than broad clinical coverage.
+- **Unreviewed translations excluded in production**: `build_index.py` excludes the `40` unreviewed regional documents by default (`include_experimental=False`). On that `23`-doc EN-only production index, cross-lingual Topic Recall@5 drops from `100.0%` (`63` docs) to `89.71%`, with Hindi (`70.0%`) and Telugu (`70.0%`) weakest.
+- **Safety proximity false positives**: Two benign in-scope queries hit emergency proximity rules before retrieval (`ret-en-05` `"uncontrolled blood sugar"` triggers `blood...uncontrolled`; `ret-ta-07` Tamil anaemia query prefix-matches `இரத்த...போக்கு`), creating `7.35%` (`5/68`) end-to-end false refusals on the stable index.
+- **Historical v1 benchmark not reproducible**: An older v1 README reported `94.0%` Recall@5 over `300` questions and `61` refusal cases; those v1 files were removed during the v2 rebuild (`af21a72`).
+- **LLM faithfulness score**: `docs/evaluation-report.md` recorded `100.0%` (`18/18`) LLM-judge faithfulness on an earlier `15`-doc/`78`-query snapshot (`2026-12-01`). The `2026-12-15` live run on `2470171` verified citations (`16/16`) and script match (`16/16`) without re-running an automated LLM faithfulness judge.
 
 ---
 
@@ -113,6 +155,7 @@ Measured via [`scripts/eval_retrieval.py`](scripts/eval_retrieval.py), [`scripts
 ├── backend/       # FastAPI routers, safety guardrails, hybrid retrieval, LLM generation, SQLite & tests
 ├── config/        # Language registry (languages.yaml) and per-language safety rules (safety/*.yaml)
 ├── data/          # Curated WHO/NHM texts, SHA-256 manifest, processed vector index, and eval datasets
+├── evaluation/    # Reproducible evaluation runner (run_evaluation.py) and saved raw results (results/)
 ├── frontend/      # React 18 + Vite + Tailwind SPA, voice hooks, and Vitest test suites
 ├── scripts/       # Index builder, manifest validator, eval harnesses, smoke test, DB backup/cleanup
 ├── Dockerfile     # Multi-stage Node + Python 3.13 image with baked index and non-root runtime user
@@ -128,9 +171,9 @@ Measured via [`scripts/eval_retrieval.py`](scripts/eval_retrieval.py), [`scripts
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+source .venv/bin/activate        # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -e "backend[dev]"
-cp .env.example .env             # Set GEMINI_API_KEY, LLM_MODEL, LLM_FALLBACK_MODELS, TTS_GEMINI_MODEL
+cp .env.example .env             # Set LLM_PROVIDER=mock for offline use, or gemini + GEMINI_API_KEY + LLM_MODEL + LLM_FALLBACK_MODELS + TTS_GEMINI_MODEL
 
 python scripts/validate_manifest.py
 python scripts/build_index.py --provider local
@@ -145,17 +188,17 @@ npm ci
 npm run dev                      # Proxies /api/* to http://127.0.0.1:8000
 ```
 
-Open `http://localhost:5173` (or run `npm run build` inside `frontend/` to serve the bundled SPA directly from FastAPI at `http://localhost:8000`). OpenAPI docs are available at `http://localhost:8000/docs`.
+Open `http://localhost:5173` (or run `npm run build` inside `frontend/` to serve the built SPA directly from FastAPI at `http://localhost:8000`). OpenAPI docs are at `http://localhost:8000/docs`.
 
 ### 3. Tests, Evaluations & Container Verification
 
 ```bash
-# Backend lint, unit/integration/contract tests & evaluations
+# From repo root: backend lint, tests & reproducible evaluations
 ruff check backend
 pytest backend/tests -v
+python evaluation/run_evaluation.py
 python scripts/eval_safety.py
 python scripts/eval_retrieval.py --provider local
-python scripts/run_eval.py
 
 # Frontend lint, tests & production bundle
 cd frontend && npm run lint && npm test && npm run build && cd ..
